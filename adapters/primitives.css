@@ -1,0 +1,35 @@
+/* Framework-independent reference primitives. Load after dist/tokens.css. */
+.koa-ui { background:var(--koa-canvas); color:var(--koa-text); font-family:var(--koa-font-ui); font-size:var(--koa-font-size); line-height:var(--koa-line-height); }
+.koa-ui *, .koa-ui *::before,.koa-ui *::after { box-sizing:border-box; }
+.koa-ui :focus-visible { outline:3px solid var(--koa-focus); outline-offset:3px; }
+.koa-ui .koa-shell { border-block-start:4px solid var(--koa-brand-primary); }
+.koa-ui .koa-panel { padding:var(--koa-density); background:var(--koa-surface); border:1px solid var(--koa-line); border-radius:var(--koa-radius-panel); }
+.koa-ui .koa-raised { background:var(--koa-raised); box-shadow:var(--koa-shadow-raised); }
+.koa-ui .koa-crystal { background:var(--koa-crystal-tint); border:1px solid var(--koa-line); box-shadow:var(--koa-shadow-overlay); }
+@supports (backdrop-filter:blur(1px)) and (color:color-mix(in srgb, red, transparent)) {
+  .koa-ui .koa-crystal { background:color-mix(in srgb,var(--koa-crystal-tint) var(--koa-crystal-opacity),transparent); backdrop-filter:blur(var(--koa-crystal-blur)); }
+}
+.koa-ui .koa-crystal .koa-readable { background:var(--koa-crystal-tint); border-radius:var(--koa-radius-small); padding:var(--koa-space-2); }
+.koa-ui .koa-button { font:inherit; cursor:pointer; min-block-size:var(--koa-target-size); padding:var(--koa-space-2) var(--koa-space-4); border:1px solid var(--koa-control-line); background:var(--koa-surface); color:var(--koa-text); border-radius:var(--koa-radius-small); transition:transform var(--koa-motion-fast) var(--koa-motion-ease); }
+.koa-ui .koa-button:active:not(:disabled) { transform:translateY(1px); }
+.koa-ui .koa-button:disabled { opacity:.6; cursor:not-allowed; }
+.koa-ui .koa-primary { background:var(--koa-brand-primary); color:var(--koa-brand-on-primary); border-color:var(--koa-brand-primary); }
+.koa-ui .koa-companion { background:var(--koa-companion); color:var(--koa-on-companion); border-color:var(--koa-control-line); }
+.koa-ui .koa-muted { color:var(--koa-muted); }
+.koa-ui .koa-status { display:inline-flex; align-items:center; gap:var(--koa-space-2); color:var(--koa-status-info); }
+.koa-ui .koa-status[data-state="success"] { color:var(--koa-status-success); }
+.koa-ui .koa-status[data-state="warning"] { color:var(--koa-status-warning); }
+.koa-ui .koa-status[data-state="danger"] { color:var(--koa-status-danger); }
+.koa-ui .koa-status::before { content:""; inline-size:8px; block-size:8px; border:2px solid currentColor; border-radius:50%; flex:none; }
+.koa-ui .koa-input { background:var(--koa-surface); color:var(--koa-text); border:1px solid var(--koa-control-line); border-radius:var(--koa-radius-small); min-block-size:var(--koa-target-size); padding:var(--koa-space-2); font:inherit; max-inline-size:100%; }
+.koa-ui .koa-enter { animation:koa-enter var(--koa-motion-normal) var(--koa-motion-ease) both; }
+@keyframes koa-enter { from {opacity:0;transform:translateY(4px)} to {opacity:1;transform:translateY(0)} }
+@media (prefers-reduced-motion:reduce) {
+ .koa-ui .koa-enter { animation:none; } .koa-ui .koa-button { transition:none; } .koa-ui .koa-button:active {transform:none;}
+}
+@media (prefers-reduced-transparency:reduce) { .koa-ui .koa-crystal {background:var(--koa-crystal-tint);backdrop-filter:none;} }
+.koa-ui[data-koa-opaque="true"] .koa-crystal { background:var(--koa-crystal-tint); backdrop-filter:none; }
+@media (forced-colors:active) { .koa-ui .koa-crystal { backdrop-filter:none;box-shadow:none; } .koa-ui .koa-primary,.koa-ui .koa-companion {border:1px solid ButtonText;} }
+
+.koa-ui .koa-primary:not(:disabled):hover { background:var(--koa-brand-hover); color:var(--koa-brand-on-primary); }
+.koa-ui .koa-primary:not(:disabled):active { background:var(--koa-brand-pressed); color:var(--koa-brand-on-primary); }

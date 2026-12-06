@@ -1,0 +1,96 @@
+/* Generated from registry/appearance.json. DO NOT EDIT. */
+:root {
+  --koa-brand-primary: #1E6864;
+  --koa-brand-on-primary: #FFFFFF;
+  --koa-brand-focus-on-dark: #87D8CF;
+  --koa-brand-contrast-ink: #000000;
+  --koa-brand-hover: #195B57;
+  --koa-brand-pressed: #144D49;
+  --koa-font-ui: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --koa-font-mono: ui-monospace, SFMono-Regular, Consolas, monospace;
+  --koa-font-size: 1rem;
+  --koa-line-height: 1.5;
+  --koa-radius-small: 6px;
+  --koa-radius-panel: 12px;
+  --koa-radius-capsule: 999px;
+  --koa-space1: 4px;
+  --koa-space2: 8px;
+  --koa-space3: 12px;
+  --koa-space4: 16px;
+  --koa-space5: 24px;
+  --koa-space6: 32px;
+  --koa-space7: 48px;
+  --koa-motion-fast: 120ms;
+  --koa-motion-normal: 220ms;
+  --koa-motion-slow: 360ms;
+  --koa-motion-ease: cubic-bezier(.2,.75,.25,1);
+  --koa-crystal-blur: 12px;
+  --koa-crystal-opacity: 88%;
+  --koa-target-size: 44px;
+  --koa-density-compact: 8px;
+  --koa-density-comfortable: 16px;
+  --koa-shadow-raised: 0 8px 24px rgb(0 0 0 / 0.12);
+  --koa-shadow-overlay: 0 16px 48px rgb(0 0 0 / 0.22);
+  --koa-companion: var(--koa-brand-primary);
+  --koa-on-companion: var(--koa-brand-on-primary);
+  --koa-density: var(--koa-density-comfortable);
+}
+:root, [data-koa-theme="light"] {
+  color-scheme: light;
+  --koa-canvas: #F1F5F3;
+  --koa-surface: #FFFFFF;
+  --koa-raised: #E6EFEC;
+  --koa-text: #142B29;
+  --koa-muted: #465E5B;
+  --koa-line: #BCCEC9;
+  --koa-control-line: #637D78;
+  --koa-focus: #1E6864;
+  --koa-selection: #D9EAE5;
+  --koa-crystal-tint: #E9F3F0;
+  --koa-status-success: #236342;
+  --koa-status-warning: #855000;
+  --koa-status-danger: #A02535;
+  --koa-status-info: #245E87;
+}
+[data-koa-theme="dark"] {
+  color-scheme: dark;
+  --koa-canvas: #0D1C1B;
+  --koa-surface: #142927;
+  --koa-raised: #1C3835;
+  --koa-text: #E8F3EF;
+  --koa-muted: #B0C8C3;
+  --koa-line: #34514D;
+  --koa-control-line: #779891;
+  --koa-focus: #87D8CF;
+  --koa-selection: #244743;
+  --koa-crystal-tint: #203D39;
+  --koa-status-success: #91D9AA;
+  --koa-status-warning: #F2C67C;
+  --koa-status-danger: #FFADB4;
+  --koa-status-info: #A4D6FA;
+}
+[data-koa-system="orgo"] {
+  --koa-companion: #C49A55;
+  --koa-on-companion: #000000;
+  --koa-density: var(--koa-density-compact);
+}
+[data-koa-system="ekole"] {
+  --koa-companion: #A7BC70;
+  --koa-on-companion: #000000;
+  --koa-density: var(--koa-density-comfortable);
+}
+[data-koa-system="uckk"] {
+  --koa-companion: #CE8773;
+  --koa-on-companion: #000000;
+  --koa-density: var(--koa-density-comfortable);
+}
+[data-koa-system="konstellation"] {
+  --koa-companion: #A99ADB;
+  --koa-on-companion: #000000;
+  --koa-density: var(--koa-density-comfortable);
+}
+[data-koa-system="konstellation-light"] {
+  --koa-companion: #A99ADB;
+  --koa-on-companion: #000000;
+  --koa-density: var(--koa-density-comfortable);
+}
