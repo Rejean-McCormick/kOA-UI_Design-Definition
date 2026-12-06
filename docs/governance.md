@@ -26,3 +26,5 @@ Application teams remain responsible for accessibility, business meaning, state 
 ## Initial adoption
 
 Inventory actual components and dependencies; approve Kin City mappings; establish representative screenshots; apply tokens before introducing motion/material effects; measure usability; then progressively introduce application-specific enhancements. Do not require simultaneous rollout across all systems.
+
+Technology changes follow the [Technology registry](technology-registry.md) policy. Record adoption decisions and verified dependency versions in the consuming application using the adoption template. Technology approval never changes appearance authority or implies installation.

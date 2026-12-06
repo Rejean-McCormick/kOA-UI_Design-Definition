@@ -71,3 +71,5 @@ These profiles translate one design language into domain-appropriate experiences
 4. Kor: implement native mapping after its actual frontend stack is verified.
 5. Konstellation Light: enforce a lightweight reference budget and visual compatibility.
 6. Introduce procedural graphics only where measurable user benefit justifies complexity.
+
+See [Technology stack](technology-stack.md) for the baseline evidence and adoption matrix. The [Technology registry](technology-registry.md) governs recommendations separately from installed dependencies.

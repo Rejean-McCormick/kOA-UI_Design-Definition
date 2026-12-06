@@ -88,3 +88,5 @@ Use native toolkits' styles or existing HTML templates. No migration to Qt, QML 
 | Typography | System sans and mono | Licensed variable fonts |
 
 Feature-detect optional APIs, keep no-effect alternatives, and test the actual browser and device targets. Avoid applying `will-change` or expensive blur globally.
+
+See [Rendering architecture](rendering-architecture.md), [Motion architecture](motion-architecture.md), [Spatial UI architecture](spatial-ui-architecture.md), [Digital materials](digital-materials.md) and [Progressive enhancement](progressive-enhancement.md) for detailed integration gates.

@@ -1,0 +1,15 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+import { technologyRegistry, validateTechnology, technologyArtifacts } from '../scripts/technology.mjs';
+import { registry } from '../scripts/build.mjs';
+const check=r=>validateTechnology(r,registry());
+test('technology registry valid and separate from appearance',()=>assert.deepEqual(check(technologyRegistry()),[]));
+test('Kor has no inferred framework or palette entry',()=>{const r=technologyRegistry();assert.equal(r.applications.kor.observations.length,0);assert.equal(Object.hasOwn(registry().systems,'kor'),false);});
+test('duplicate technology IDs rejected',()=>{const r=technologyRegistry();r.technologies.push(r.technologies[0]);assert.ok(check(r).some(e=>e.includes('Duplicate technology')));});
+test('unknown application targets rejected',()=>{const r=technologyRegistry();r.technologies[0].targets.push('missing');assert.ok(check(r).some(e=>e.includes('unknown target')));});
+test('unsupported installed evidence rejected',()=>{const r=technologyRegistry();r.applications.orgo.observations[0].evidence='verified';assert.ok(check(r).some(e=>e.includes('unsupported evidence')));});
+test('verified evidence requires version source and revision',()=>{const r=technologyRegistry();Object.assign(r.applications.orgo.observations[0],{evidence:'verified',version:'test-version',source:'https://example.com/manifest',revision:'test-revision'});assert.deepEqual(check(r),[]);});
+test('all enhancement policies require a fallback and adoption gate',()=>{const r=technologyRegistry();r.technologies.find(t=>t.policy==='experimental').fallback='';assert.ok(check(r).some(e=>e.includes('missing fallback')));});
+test('appearance data not allowed in technology profile',()=>{const r=technologyRegistry();r.applications.kor.companion=null;assert.ok(check(r).some(e=>e.includes('appearance must remain')));});
+test('technology outputs are deterministic and current',()=>{for(const [name,value] of Object.entries(technologyArtifacts(technologyRegistry())))assert.equal(readFileSync(new URL(`../dist/${name}`,import.meta.url),'utf8'),value);});

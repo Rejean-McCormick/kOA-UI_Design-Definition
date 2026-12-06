@@ -27,3 +27,5 @@
 Use actual app baselines rather than invented scores. Capture light/dark, compact/comfortable, mobile/desktop, empty/loading/error/offline and focus states. Use Playwright screenshot tests where applicable, axe-core plus manual evaluation, and native accessibility tooling for mobile. For web flows target good Core Web Vitals (LCP <= 2.5s, INP <= 200ms, CLS <= 0.1 at the 75th percentile where measurable). Measure interactive graph frame timing and memory separately. Prefer performance parity or improvement; effects may be disabled when they exceed an agreed budget.
 
 This repository's automated tests do not certify WCAG conformance, actual composited contrast, browser/device coverage, performance or any existing application implementation. Those are consumer-level obligations.
+
+Technology validation checks policy vocabulary, unique IDs, target profiles, evidence shape, fallback and adoption gates, and generated catalog consistency. See [Progressive enhancement](progressive-enhancement.md) for consumer-level performance, feature detection and rollback gates.

@@ -1,0 +1,985 @@
+{
+  "schemaVersion": 1,
+  "version": "0.4.0",
+  "evidencePolicy": "Reported observations are inherited from the prior public-source review; inferred means platform capability, not confirmed installation. No fresh manifest/lockfile audit was performed for this release. Recommendations are adoption policies, not installed dependencies.",
+  "applications": {
+    "orgo": {
+      "label": "Orgo",
+      "role": "operational",
+      "source": "https://github.com/Rejean-McCormick/Orgo",
+      "observations": [
+        {
+          "technology": "next",
+          "evidence": "reported"
+        },
+        {
+          "technology": "react",
+          "evidence": "reported"
+        },
+        {
+          "technology": "typescript",
+          "evidence": "reported"
+        }
+      ],
+      "verification": "Verify frontend manifest and route layout; preserve operational state and queue semantics."
+    },
+    "kor": {
+      "label": "Kor",
+      "role": "smartphone-interface",
+      "source": null,
+      "observations": [],
+      "verification": "Frontend framework unresolved; verify native/web/hybrid platform, manifest, supported OS versions and accessibility APIs before choosing adapters."
+    },
+    "ekole": {
+      "label": "Ékole",
+      "role": "learning",
+      "source": "https://github.com/Rejean-McCormick/Ekole",
+      "observations": [
+        {
+          "technology": "python",
+          "evidence": "reported"
+        },
+        {
+          "technology": "html",
+          "evidence": "reported"
+        },
+        {
+          "technology": "css",
+          "evidence": "reported"
+        },
+        {
+          "technology": "javascript",
+          "evidence": "reported"
+        }
+      ],
+      "verification": "Verify portal and teacher templates, runtime and offline behavior."
+    },
+    "uckk": {
+      "label": "UCKK",
+      "role": "campus",
+      "source": null,
+      "observations": [
+        {
+          "technology": "moodle",
+          "evidence": "reported"
+        },
+        {
+          "technology": "php",
+          "evidence": "inferred"
+        },
+        {
+          "technology": "scss",
+          "evidence": "inferred"
+        },
+        {
+          "technology": "mustache",
+          "evidence": "inferred"
+        }
+      ],
+      "verification": "Confirm deployed Moodle release, active theme and plugin manifests; PHP, SCSS and Mustache are platform-level capabilities, not audited local dependencies."
+    },
+    "konstellation": {
+      "label": "Konstellation",
+      "role": "cognitive",
+      "source": "https://github.com/Rejean-McCormick/Konstellation",
+      "observations": [
+        {
+          "technology": "astro",
+          "evidence": "reported"
+        },
+        {
+          "technology": "svelte",
+          "evidence": "reported"
+        },
+        {
+          "technology": "hyparquet",
+          "evidence": "reported"
+        },
+        {
+          "technology": "ajv",
+          "evidence": "reported"
+        },
+        {
+          "technology": "playwright",
+          "evidence": "reported"
+        },
+        {
+          "technology": "vitest",
+          "evidence": "reported"
+        }
+      ],
+      "verification": "Recheck package.json and lockfile; Svelte 5 was reported in the prior review. Do not infer graph renderer from the projection vocabulary."
+    },
+    "konstellation-light": {
+      "label": "Konstellation Light",
+      "role": "lightweight-cognitive",
+      "source": null,
+      "observations": [
+        {
+          "technology": "html",
+          "evidence": "reported"
+        },
+        {
+          "technology": "css",
+          "evidence": "reported"
+        },
+        {
+          "technology": "javascript",
+          "evidence": "reported"
+        },
+        {
+          "technology": "service-worker",
+          "evidence": "reported"
+        },
+        {
+          "technology": "node",
+          "evidence": "reported"
+        },
+        {
+          "technology": "python",
+          "evidence": "reported"
+        },
+        {
+          "technology": "tkinter",
+          "evidence": "reported"
+        }
+      ],
+      "verification": "Recheck static entry points, service worker scope and publication tools; preserve static runtime."
+    },
+    "koali-spaces": {
+      "label": "Koali Spaces",
+      "role": "composition-reference",
+      "source": "https://github.com/Rejean-McCormick/Koali-Spaces",
+      "observations": [
+        {
+          "technology": "next",
+          "evidence": "reported"
+        },
+        {
+          "technology": "react",
+          "evidence": "reported"
+        },
+        {
+          "technology": "typescript",
+          "evidence": "reported"
+        },
+        {
+          "technology": "antd",
+          "evidence": "reported"
+        },
+        {
+          "technology": "antd-pro",
+          "evidence": "reported"
+        },
+        {
+          "technology": "zod",
+          "evidence": "reported"
+        }
+      ],
+      "verification": "Related shell reference, not an additional palette entry. Verify current manifest and appearance authority integration."
+    }
+  },
+  "technologies": [
+    {
+      "id": "next",
+      "name": "Next.js",
+      "layer": "framework",
+      "policy": "retain",
+      "targets": [
+        "orgo",
+        "koali-spaces"
+      ],
+      "purpose": "Persistent layouts and route-level composition",
+      "fallback": "Keep current supported implementation; no migration mandated.",
+      "reference": "https://nextjs.org/docs",
+      "adoptionGate": "Confirm manifest, lockfile and integration before adoption."
+    },
+    {
+      "id": "react",
+      "name": "React",
+      "layer": "framework",
+      "policy": "retain",
+      "targets": [
+        "orgo",
+        "koali-spaces"
+      ],
+      "purpose": "State-driven composition, portals and focus-aware inspectors",
+      "fallback": "Keep current supported implementation; no migration mandated.",
+      "reference": "https://react.dev/",
+      "adoptionGate": "Confirm manifest, lockfile and integration before adoption."
+    },
+    {
+      "id": "typescript",
+      "name": "TypeScript",
+      "layer": "foundation",
+      "policy": "retain",
+      "targets": [
+        "orgo",
+        "koali-spaces"
+      ],
+      "purpose": "Typed appearance and view contracts",
+      "fallback": "Keep current supported implementation; no migration mandated.",
+      "reference": "https://www.typescriptlang.org/docs/",
+      "adoptionGate": "Confirm manifest, lockfile and integration before adoption."
+    },
+    {
+      "id": "astro",
+      "name": "Astro",
+      "layer": "framework",
+      "policy": "retain",
+      "targets": [
+        "konstellation"
+      ],
+      "purpose": "Selective hydration where architecture permits",
+      "fallback": "Keep current supported implementation; no migration mandated.",
+      "reference": "https://docs.astro.build/en/concepts/islands/",
+      "adoptionGate": "Confirm manifest, lockfile and integration before adoption."
+    },
+    {
+      "id": "svelte",
+      "name": "Svelte 5",
+      "layer": "framework",
+      "policy": "retain",
+      "targets": [
+        "konstellation"
+      ],
+      "purpose": "Reactive semantic projections",
+      "fallback": "Keep current supported implementation; no migration mandated.",
+      "reference": "https://svelte.dev/docs/svelte/overview",
+      "adoptionGate": "Confirm manifest, lockfile and integration before adoption."
+    },
+    {
+      "id": "hyparquet",
+      "name": "Hyparquet",
+      "layer": "data",
+      "policy": "retain",
+      "targets": [
+        "konstellation"
+      ],
+      "purpose": "Selective Parquet reads where supported by the data pipeline",
+      "fallback": "Keep current supported implementation; no migration mandated.",
+      "reference": "https://github.com/hyparam/hyparquet",
+      "adoptionGate": "Confirm manifest, lockfile and integration before adoption."
+    },
+    {
+      "id": "ajv",
+      "name": "Ajv",
+      "layer": "data",
+      "policy": "retain",
+      "targets": [
+        "konstellation"
+      ],
+      "purpose": "Validate projection or configuration schemas",
+      "fallback": "Keep current supported implementation; no migration mandated.",
+      "reference": "https://ajv.js.org/",
+      "adoptionGate": "Confirm manifest, lockfile and integration before adoption."
+    },
+    {
+      "id": "vitest",
+      "name": "Vitest",
+      "layer": "quality",
+      "policy": "retain",
+      "targets": [
+        "konstellation"
+      ],
+      "purpose": "Unit and component-level tests",
+      "fallback": "Keep current supported implementation; no migration mandated.",
+      "reference": "https://vitest.dev/",
+      "adoptionGate": "Confirm manifest, lockfile and integration before adoption."
+    },
+    {
+      "id": "python",
+      "name": "Python",
+      "layer": "foundation",
+      "policy": "retain",
+      "targets": [
+        "ekole",
+        "konstellation-light"
+      ],
+      "purpose": "Template or publication tooling, not a required UI runtime",
+      "fallback": "Keep current supported implementation; no migration mandated.",
+      "reference": "https://docs.python.org/3/",
+      "adoptionGate": "Confirm manifest, lockfile and integration before adoption."
+    },
+    {
+      "id": "tkinter",
+      "name": "Tkinter / ttk",
+      "layer": "framework",
+      "policy": "retain",
+      "targets": [
+        "konstellation-light"
+      ],
+      "purpose": "Native publication-tool styling",
+      "fallback": "Keep current supported implementation; no migration mandated.",
+      "reference": "https://docs.python.org/3/library/tkinter.html",
+      "adoptionGate": "Confirm manifest, lockfile and integration before adoption."
+    },
+    {
+      "id": "moodle",
+      "name": "Moodle",
+      "layer": "framework",
+      "policy": "retain",
+      "targets": [
+        "uckk"
+      ],
+      "purpose": "Supported theme, course and plugin extension points",
+      "fallback": "Keep current supported implementation; no migration mandated.",
+      "reference": "https://moodledev.io/",
+      "adoptionGate": "Confirm manifest, lockfile and integration before adoption."
+    },
+    {
+      "id": "php",
+      "name": "PHP",
+      "layer": "framework",
+      "policy": "retain",
+      "targets": [
+        "uckk"
+      ],
+      "purpose": "Server-side renderers and application templates",
+      "fallback": "Keep current supported implementation; no migration mandated.",
+      "reference": "https://www.php.net/docs.php",
+      "adoptionGate": "Confirm manifest, lockfile and integration before adoption."
+    },
+    {
+      "id": "scss",
+      "name": "SCSS",
+      "layer": "materials",
+      "policy": "retain",
+      "targets": [
+        "uckk"
+      ],
+      "purpose": "Theme compilation using generated tokens",
+      "fallback": "Keep current supported implementation; no migration mandated.",
+      "reference": "https://sass-lang.com/documentation/",
+      "adoptionGate": "Confirm manifest, lockfile and integration before adoption."
+    },
+    {
+      "id": "mustache",
+      "name": "Mustache",
+      "layer": "framework",
+      "policy": "retain",
+      "targets": [
+        "uckk"
+      ],
+      "purpose": "Theme template overrides without core forks",
+      "fallback": "Keep current supported implementation; no migration mandated.",
+      "reference": "https://moodledev.io/docs/6.0/guides/templates",
+      "adoptionGate": "Confirm manifest, lockfile and integration before adoption."
+    },
+    {
+      "id": "service-worker",
+      "name": "Service Worker",
+      "layer": "delivery",
+      "policy": "retain",
+      "targets": [
+        "konstellation-light"
+      ],
+      "purpose": "Versioned offline assets when already supported",
+      "fallback": "Keep current supported implementation; no migration mandated.",
+      "reference": "https://developer.mozilla.org/en-US/docs/Web/API/Service_Worker_API",
+      "adoptionGate": "Confirm manifest, lockfile and integration before adoption."
+    },
+    {
+      "id": "node",
+      "name": "Node.js",
+      "layer": "foundation",
+      "policy": "retain",
+      "targets": [
+        "konstellation-light"
+      ],
+      "purpose": "Publication/build tools; design-system generator uses Node 20+",
+      "fallback": "Keep current supported implementation; no migration mandated.",
+      "reference": "https://nodejs.org/docs/latest/api/",
+      "adoptionGate": "Confirm manifest, lockfile and integration before adoption."
+    },
+    {
+      "id": "antd",
+      "name": "Ant Design 5",
+      "layer": "framework",
+      "policy": "retain",
+      "targets": [
+        "koali-spaces"
+      ],
+      "purpose": "ConfigProvider and component tokens; existing reference adapter",
+      "fallback": "Keep current supported implementation; no migration mandated.",
+      "reference": "https://ant.design/docs/react/customize-theme",
+      "adoptionGate": "Confirm manifest, lockfile and integration before adoption."
+    },
+    {
+      "id": "antd-pro",
+      "name": "Ant Design Pro Components",
+      "layer": "framework",
+      "policy": "retain",
+      "targets": [
+        "koali-spaces"
+      ],
+      "purpose": "Dense forms and tables",
+      "fallback": "Keep current supported implementation; no migration mandated.",
+      "reference": "https://procomponents.ant.design/",
+      "adoptionGate": "Confirm manifest, lockfile and integration before adoption."
+    },
+    {
+      "id": "zod",
+      "name": "Zod",
+      "layer": "data",
+      "policy": "retain",
+      "targets": [
+        "koali-spaces"
+      ],
+      "purpose": "Validate configuration boundaries",
+      "fallback": "Keep current supported implementation; no migration mandated.",
+      "reference": "https://zod.dev/",
+      "adoptionGate": "Confirm manifest, lockfile and integration before adoption."
+    },
+    {
+      "id": "html",
+      "name": "Semantic HTML",
+      "layer": "foundation",
+      "policy": "core",
+      "targets": [
+        "orgo",
+        "ekole",
+        "uckk",
+        "konstellation",
+        "konstellation-light",
+        "koali-spaces"
+      ],
+      "purpose": "Accessible native controls and landmarks",
+      "fallback": "Platform equivalent or solid, semantic baseline.",
+      "reference": "https://developer.mozilla.org/en-US/docs/Web/HTML",
+      "adoptionGate": "Verify token mapping, accessible controls and no-effect behavior."
+    },
+    {
+      "id": "css",
+      "name": "CSS",
+      "layer": "foundation",
+      "policy": "core",
+      "targets": [
+        "orgo",
+        "ekole",
+        "uckk",
+        "konstellation",
+        "konstellation-light",
+        "koali-spaces"
+      ],
+      "purpose": "Portable visual primitives and theme tokens",
+      "fallback": "Platform equivalent or solid, semantic baseline.",
+      "reference": "https://developer.mozilla.org/en-US/docs/Web/CSS",
+      "adoptionGate": "Verify token mapping, accessible controls and no-effect behavior."
+    },
+    {
+      "id": "javascript",
+      "name": "JavaScript",
+      "layer": "foundation",
+      "policy": "core",
+      "targets": [
+        "orgo",
+        "ekole",
+        "uckk",
+        "konstellation",
+        "konstellation-light",
+        "koali-spaces"
+      ],
+      "purpose": "State, event handling and progressive enhancement",
+      "fallback": "Platform equivalent or solid, semantic baseline.",
+      "reference": "https://developer.mozilla.org/en-US/docs/Web/JavaScript",
+      "adoptionGate": "Verify token mapping, accessible controls and no-effect behavior."
+    },
+    {
+      "id": "css-vars",
+      "name": "CSS custom properties",
+      "layer": "foundation",
+      "policy": "core",
+      "targets": [
+        "orgo",
+        "ekole",
+        "uckk",
+        "konstellation",
+        "konstellation-light",
+        "koali-spaces"
+      ],
+      "purpose": "Distribute centrally generated appearance roles",
+      "fallback": "Platform equivalent or solid, semantic baseline.",
+      "reference": "https://developer.mozilla.org/en-US/docs/Web/CSS/Using_CSS_custom_properties",
+      "adoptionGate": "Verify token mapping, accessible controls and no-effect behavior."
+    },
+    {
+      "id": "svg",
+      "name": "SVG",
+      "layer": "rendering",
+      "policy": "core",
+      "targets": [
+        "orgo",
+        "ekole",
+        "uckk",
+        "konstellation",
+        "konstellation-light",
+        "koali-spaces"
+      ],
+      "purpose": "Crisp icons, geometry and accessible small graphs",
+      "fallback": "Platform equivalent or solid, semantic baseline.",
+      "reference": "https://developer.mozilla.org/en-US/docs/Web/SVG",
+      "adoptionGate": "Verify token mapping, accessible controls and no-effect behavior."
+    },
+    {
+      "id": "css-grid",
+      "name": "CSS Grid / Flexbox",
+      "layer": "layout",
+      "policy": "core",
+      "targets": [
+        "orgo",
+        "ekole",
+        "uckk",
+        "konstellation",
+        "konstellation-light",
+        "koali-spaces"
+      ],
+      "purpose": "Stable architectural composition",
+      "fallback": "Platform equivalent or solid, semantic baseline.",
+      "reference": "https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_grid_layout",
+      "adoptionGate": "Verify token mapping, accessible controls and no-effect behavior."
+    },
+    {
+      "id": "reduced-motion",
+      "name": "Reduced motion / forced colors",
+      "layer": "accessibility",
+      "policy": "core",
+      "targets": [
+        "orgo",
+        "ekole",
+        "uckk",
+        "konstellation",
+        "konstellation-light",
+        "koali-spaces"
+      ],
+      "purpose": "Respect user preferences and preserve usability",
+      "fallback": "Platform equivalent or solid, semantic baseline.",
+      "reference": "https://developer.mozilla.org/en-US/docs/Web/CSS/@media/prefers-reduced-motion",
+      "adoptionGate": "Verify token mapping, accessible controls and no-effect behavior."
+    },
+    {
+      "id": "design-tokens",
+      "name": "Generated JSON / CSS / SCSS / JS",
+      "layer": "foundation",
+      "policy": "core",
+      "targets": [
+        "orgo",
+        "kor",
+        "ekole",
+        "uckk",
+        "konstellation",
+        "konstellation-light",
+        "koali-spaces"
+      ],
+      "purpose": "One appearance authority; native consumers use JSON",
+      "fallback": "Platform equivalent or solid, semantic baseline.",
+      "reference": "https://www.designtokens.org/",
+      "adoptionGate": "Verify token mapping, accessible controls and no-effect behavior."
+    },
+    {
+      "id": "oklch",
+      "name": "OKLCH / color-mix()",
+      "layer": "materials",
+      "policy": "recommended",
+      "targets": [
+        "orgo",
+        "ekole",
+        "uckk",
+        "konstellation",
+        "konstellation-light",
+        "koali-spaces"
+      ],
+      "purpose": "Perceptual derived effects using canonical brand and companion values",
+      "fallback": "Static generated HEX tokens",
+      "reference": "https://developer.mozilla.org/en-US/docs/Web/CSS/color_value/oklch",
+      "adoptionGate": "Check gamut and actual composited contrast; do not redefine canonical colors."
+    },
+    {
+      "id": "backdrop",
+      "name": "backdrop-filter",
+      "layer": "materials",
+      "policy": "recommended",
+      "targets": [
+        "orgo",
+        "ekole",
+        "uckk",
+        "konstellation",
+        "konstellation-light",
+        "koali-spaces"
+      ],
+      "purpose": "Localized crystal overlays",
+      "fallback": "Opaque crystal tint",
+      "reference": "https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/backdrop-filter",
+      "adoptionGate": "Bound blur region and measure paint cost."
+    },
+    {
+      "id": "css-shapes",
+      "name": "CSS masks / clip-path / gradients",
+      "layer": "materials",
+      "policy": "recommended",
+      "targets": [
+        "orgo",
+        "ekole",
+        "uckk",
+        "konstellation",
+        "konstellation-light",
+        "koali-spaces"
+      ],
+      "purpose": "Facets, restrained illumination and edge treatments",
+      "fallback": "Plain rectangle and border",
+      "reference": "https://developer.mozilla.org/en-US/docs/Web/CSS/clip-path",
+      "adoptionGate": "Do not clip focus or text; light never encodes status alone."
+    },
+    {
+      "id": "container-queries",
+      "name": "CSS container queries / Subgrid",
+      "layer": "layout",
+      "policy": "recommended",
+      "targets": [
+        "orgo",
+        "ekole",
+        "uckk",
+        "konstellation",
+        "konstellation-light",
+        "koali-spaces"
+      ],
+      "purpose": "Panel-aware density and shared alignment",
+      "fallback": "Responsive Grid/Flexbox",
+      "reference": "https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_containment/Container_queries",
+      "adoptionGate": "Test narrow panels and embeds."
+    },
+    {
+      "id": "popover",
+      "name": "HTML dialog / Popover API",
+      "layer": "interaction",
+      "policy": "recommended",
+      "targets": [
+        "orgo",
+        "ekole",
+        "uckk",
+        "konstellation",
+        "konstellation-light",
+        "koali-spaces"
+      ],
+      "purpose": "Contextual tools and native overlay behavior",
+      "fallback": "Accessible explicit panel or dialog",
+      "reference": "https://developer.mozilla.org/en-US/docs/Web/API/Popover_API",
+      "adoptionGate": "Test focus, dismissal and keyboard; distinguish modal from non-modal."
+    },
+    {
+      "id": "anchor-position",
+      "name": "CSS Anchor Positioning",
+      "layer": "layout",
+      "policy": "recommended",
+      "targets": [
+        "orgo",
+        "ekole",
+        "uckk",
+        "konstellation",
+        "konstellation-light",
+        "koali-spaces"
+      ],
+      "purpose": "Attach nonessential inspectors to relevant objects",
+      "fallback": "Positioned or docked inspector",
+      "reference": "https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Anchor_positioning/Using",
+      "adoptionGate": "Test clipping, collision and unsupported targets."
+    },
+    {
+      "id": "view-transitions",
+      "name": "View Transitions API",
+      "layer": "motion",
+      "policy": "recommended",
+      "targets": [
+        "orgo",
+        "ekole",
+        "uckk",
+        "konstellation",
+        "konstellation-light",
+        "koali-spaces"
+      ],
+      "purpose": "Continuity across compatible DOM state or route changes",
+      "fallback": "Immediate change with restored focus",
+      "reference": "https://developer.mozilla.org/en-US/docs/Web/API/View_Transition_API",
+      "adoptionGate": "Feature detect; prevent duplicate names and respect reduced motion."
+    },
+    {
+      "id": "waapi",
+      "name": "Web Animations API / CSS transitions",
+      "layer": "motion",
+      "policy": "recommended",
+      "targets": [
+        "orgo",
+        "ekole",
+        "uckk",
+        "konstellation",
+        "konstellation-light",
+        "koali-spaces"
+      ],
+      "purpose": "Interruptible state and spatial transitions",
+      "fallback": "Immediate state change",
+      "reference": "https://developer.mozilla.org/en-US/docs/Web/API/Web_Animations_API",
+      "adoptionGate": "Animate transforms/opacity where appropriate; cancel on interruption."
+    },
+    {
+      "id": "svelte-motion",
+      "name": "Svelte native Spring / Tween / FLIP / crossfade",
+      "layer": "motion",
+      "policy": "recommended",
+      "targets": [
+        "konstellation"
+      ],
+      "purpose": "Identity-preserving reprojection without extra dependency",
+      "fallback": "Keyed immediate updates",
+      "reference": "https://svelte.dev/docs/svelte/svelte-motion",
+      "adoptionGate": "Validate installed Svelte version and preserve selection/focus."
+    },
+    {
+      "id": "variable-fonts",
+      "name": "Variable Fonts / OpenType",
+      "layer": "typography",
+      "policy": "recommended",
+      "targets": [
+        "orgo",
+        "ekole",
+        "uckk",
+        "konstellation",
+        "konstellation-light",
+        "koali-spaces"
+      ],
+      "purpose": "Controlled weight and density",
+      "fallback": "System font stack",
+      "reference": "https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_fonts/Variable_fonts_guide",
+      "adoptionGate": "Verify license, subset and text readability."
+    },
+    {
+      "id": "playwright",
+      "name": "Playwright",
+      "layer": "quality",
+      "policy": "recommended",
+      "targets": [
+        "orgo",
+        "ekole",
+        "uckk",
+        "konstellation",
+        "konstellation-light",
+        "koali-spaces"
+      ],
+      "purpose": "Screenshot, interaction and cross-browser regression",
+      "fallback": "Existing test runner plus manual verification",
+      "reference": "https://playwright.dev/docs/test-snapshots",
+      "adoptionGate": "Pin version and browser builds; test stable fixtures."
+    },
+    {
+      "id": "axe",
+      "name": "axe-core",
+      "layer": "quality",
+      "policy": "recommended",
+      "targets": [
+        "orgo",
+        "ekole",
+        "uckk",
+        "konstellation",
+        "konstellation-light",
+        "koali-spaces"
+      ],
+      "purpose": "Automated accessibility checks",
+      "fallback": "Manual accessibility checks still required",
+      "reference": "https://github.com/dequelabs/axe-core",
+      "adoptionGate": "No new serious violations; manual focus and screen reader tests."
+    },
+    {
+      "id": "native-mobile",
+      "name": "Native mobile safe areas / gestures / haptics / accessibility",
+      "layer": "interaction",
+      "policy": "recommended",
+      "targets": [
+        "kor"
+      ],
+      "purpose": "Platform-specific tactile and contextual interaction",
+      "fallback": "Explicit controls, no haptic dependency",
+      "reference": "https://developer.apple.com/accessibility/",
+      "adoptionGate": "Verify actual platform first; haptics optional and user controlled."
+    },
+    {
+      "id": "motion-react",
+      "name": "Motion for React",
+      "layer": "motion",
+      "policy": "optional",
+      "targets": [
+        "orgo",
+        "koali-spaces"
+      ],
+      "purpose": "Shared layout and spring animation where native CSS is insufficient",
+      "fallback": "CSS/WAAPI",
+      "reference": "https://motion.dev/docs/react-layout-animations",
+      "adoptionGate": "Compare bundle, focus and interruption behavior; one motion owner per element."
+    },
+    {
+      "id": "web-components",
+      "name": "Web Components",
+      "layer": "framework",
+      "policy": "optional",
+      "targets": [
+        "ekole",
+        "uckk",
+        "konstellation-light",
+        "koali-spaces"
+      ],
+      "purpose": "Reusable isolated widgets across hosts",
+      "fallback": "Semantic HTML and CSS",
+      "reference": "https://developer.mozilla.org/en-US/docs/Web/API/Web_components",
+      "adoptionGate": "Test theming, form semantics, focus and upgrade boundaries."
+    },
+    {
+      "id": "canvas",
+      "name": "Canvas 2D",
+      "layer": "rendering",
+      "policy": "optional",
+      "targets": [
+        "orgo",
+        "ekole",
+        "konstellation"
+      ],
+      "purpose": "High-density graphics or exercises",
+      "fallback": "SVG/DOM or accessible list",
+      "reference": "https://developer.mozilla.org/en-US/docs/Web/API/Canvas_API",
+      "adoptionGate": "Prove DOM/SVG bottleneck; provide keyboard/list equivalent."
+    },
+    {
+      "id": "workers",
+      "name": "Web Workers / OffscreenCanvas",
+      "layer": "rendering",
+      "policy": "optional",
+      "targets": [
+        "orgo",
+        "konstellation"
+      ],
+      "purpose": "Off-main-thread layout or drawing",
+      "fallback": "Chunked main-thread computation / Canvas",
+      "reference": "https://developer.mozilla.org/en-US/docs/Web/API/Web_Workers_API",
+      "adoptionGate": "Measure transfer cost, cancellation and browser support."
+    },
+    {
+      "id": "d3",
+      "name": "D3.js",
+      "layer": "rendering",
+      "policy": "optional",
+      "targets": [
+        "orgo",
+        "konstellation"
+      ],
+      "purpose": "Scales, layouts and custom semantic visualization",
+      "fallback": "Native SVG / existing layouts",
+      "reference": "https://d3js.org/",
+      "adoptionGate": "Use only required modules; keep framework DOM ownership clear."
+    },
+    {
+      "id": "cytoscape",
+      "name": "Cytoscape.js",
+      "layer": "rendering",
+      "policy": "optional",
+      "targets": [
+        "orgo",
+        "konstellation"
+      ],
+      "purpose": "Interactive graph layout and exploration",
+      "fallback": "Existing SVG or graph renderer",
+      "reference": "https://js.cytoscape.org/",
+      "adoptionGate": "Compare graph workloads against D3 and existing renderer; avoid duplication."
+    },
+    {
+      "id": "rive",
+      "name": "Rive",
+      "layer": "motion",
+      "policy": "optional",
+      "targets": [
+        "orgo",
+        "ekole",
+        "koali-spaces"
+      ],
+      "purpose": "Bounded state-driven vector animation",
+      "fallback": "Static SVG plus text state",
+      "reference": "https://rive.app/docs/runtimes",
+      "adoptionGate": "Review runtime and asset licenses, state mapping and reduced motion."
+    },
+    {
+      "id": "webgl",
+      "name": "WebGL",
+      "layer": "rendering",
+      "policy": "optional",
+      "targets": [
+        "konstellation"
+      ],
+      "purpose": "Dense graph or true spatial rendering",
+      "fallback": "Canvas/SVG and equivalent navigation",
+      "reference": "https://developer.mozilla.org/en-US/docs/Web/API/WebGL_API",
+      "adoptionGate": "Demonstrate benefit; handle context loss and GPU memory."
+    },
+    {
+      "id": "qt",
+      "name": "Qt Quick / QML / PySide6",
+      "layer": "framework",
+      "policy": "optional",
+      "targets": [
+        "konstellation-light"
+      ],
+      "purpose": "Possible richer publication-tool UI, not a migration requirement",
+      "fallback": "Existing Tkinter/ttk",
+      "reference": "https://doc.qt.io/qtforpython-6/",
+      "adoptionGate": "Only if desktop tool scope warrants migration; review Qt license and packaging."
+    },
+    {
+      "id": "three",
+      "name": "Three.js",
+      "layer": "rendering",
+      "policy": "experimental",
+      "targets": [
+        "konstellation"
+      ],
+      "purpose": "Specialized 3D spatial exploration",
+      "fallback": "2D DOM/SVG/Canvas; disable on unsupported or low-power devices.",
+      "reference": "https://threejs.org/docs/",
+      "adoptionGate": "Feature flag, prototype benchmark, accessibility equivalent, capability check and explicit approval; never a baseline dependency."
+    },
+    {
+      "id": "r3f",
+      "name": "React Three Fiber",
+      "layer": "rendering",
+      "policy": "experimental",
+      "targets": [
+        "orgo",
+        "koali-spaces"
+      ],
+      "purpose": "React-native scene composition for a proven 3D use case",
+      "fallback": "2D DOM/SVG/Canvas; disable on unsupported or low-power devices.",
+      "reference": "https://r3f.docs.pmnd.rs/",
+      "adoptionGate": "Feature flag, prototype benchmark, accessibility equivalent, capability check and explicit approval; never a baseline dependency."
+    },
+    {
+      "id": "threlte",
+      "name": "Threlte",
+      "layer": "rendering",
+      "policy": "experimental",
+      "targets": [
+        "konstellation"
+      ],
+      "purpose": "Svelte-native Three.js composition",
+      "fallback": "2D DOM/SVG/Canvas; disable on unsupported or low-power devices.",
+      "reference": "https://threlte.xyz/",
+      "adoptionGate": "Feature flag, prototype benchmark, accessibility equivalent, capability check and explicit approval; never a baseline dependency."
+    },
+    {
+      "id": "webgpu",
+      "name": "WebGPU / WGSL",
+      "layer": "rendering",
+      "policy": "experimental",
+      "targets": [
+        "konstellation"
+      ],
+      "purpose": "Experimental GPU computation, procedural crystal and lighting",
+      "fallback": "2D DOM/SVG/Canvas; disable on unsupported or low-power devices.",
+      "reference": "https://www.w3.org/TR/webgpu/",
+      "adoptionGate": "Feature flag, prototype benchmark, accessibility equivalent, capability check and explicit approval; never a baseline dependency."
+    }
+  ]
+}

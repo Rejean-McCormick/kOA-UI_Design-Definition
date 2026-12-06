@@ -1,6 +1,6 @@
 {
   "name": "koa-ambient-ui",
-  "version": "0.3.0",
+  "version": "0.4.0",
   "private": true,
   "type": "module",
   "description": "Framework-independent kOA Ambient Futurism UI specification and tokens",
@@ -8,10 +8,10 @@
     "node": ">=20"
   },
   "scripts": {
-    "build": "node scripts/build.mjs",
-    "validate": "node scripts/build.mjs --validate",
-    "validate:release": "node scripts/build.mjs --validate --release",
-    "check": "node scripts/build.mjs --check",
+    "build": "node scripts/build.mjs && node scripts/technology.mjs",
+    "validate": "node scripts/build.mjs --validate && node scripts/technology.mjs --validate",
+    "validate:release": "node scripts/build.mjs --validate --release && node scripts/technology.mjs --validate",
+    "check": "node scripts/build.mjs --check && node scripts/technology.mjs --check",
     "test": "node --test tests/*.test.mjs",
     "preview": "python3 -m http.server 8080"
   },
@@ -21,6 +21,7 @@
     "./primitives.css": "./adapters/primitives.css",
     "./antd": "./adapters/antd.mjs",
     "./tokens.json": "./dist/tokens.json",
-    "./tokens.scss": "./dist/tokens.scss"
+    "./tokens.scss": "./dist/tokens.scss",
+    "./technologies.json": "./dist/technologies.json"
   }
 }

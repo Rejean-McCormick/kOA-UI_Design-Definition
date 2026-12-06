@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.4.0
+
+- Added centralized technology policy registry, application evidence and generated catalog.
+- Added seven architecture specifications and an adoption record template.
+- Extended generator, checks, CI coverage and automated tests for technology governance.
+- Preserved existing palette and interface-only Kor scope; no new runtime dependencies.
+
 ## 0.3.0
 
 - Remove Kor entirely from the system palette registry, generated system scopes, palette documentation and preview selector.

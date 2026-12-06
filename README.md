@@ -4,7 +4,7 @@
 
 A framework-independent design language for the kOA ecosystem: Ambient Futurism, restrained crystal materiality, architectural geometry, semantic motion and continuous brand presence. Its chromatic model is aligned in principle with Kin City: a common brand color paired with a system-specific companion where applicable.
 
-> Status: v0.3.0 — working reference implementation and proposed design specification. Exact Kin City sector-to-system color mappings have not been verified. No companion color is presented as official. The draft includes a precise proposed companion palette; unassigned systems use the brand-only fallback.
+> Status: v0.4.0 — working reference implementation and proposed design specification. Exact Kin City sector-to-system color mappings have not been verified. No companion color is presented as official. The draft includes a precise proposed companion palette; unassigned systems use the brand-only fallback.
 
 ## Scope
 
@@ -54,6 +54,21 @@ Run `npm run build` after a change. `npm run check` rejects stale outputs. `npm 
 | `docs/quality.md` | Accessibility, performance and acceptance criteria |
 | `examples/` | Interactive browser reference |
 | `tests/` | Automated registry, contrast, generation and adapter tests |
+
+## UI technology architecture
+
+`registry/technologies.json` is the single technology policy registry: reported/inferred application stacks are separate from core, recommended, optional and experimental technology policies. The generated `dist/technology-catalog.md` and `dist/technologies.json` are read-only artifacts. No additional frontend runtime dependencies are installed by this release.
+
+| Specification | Purpose |
+| --- | --- |
+| [Technology stack](docs/technology-stack.md) | Application baseline, verification and adoption priorities |
+| [Technology registry](docs/technology-registry.md) | Policy and evidence rules; generated catalog |
+| [Rendering architecture](docs/rendering-architecture.md) | DOM, SVG, Canvas, workers and GPU selection |
+| [Motion architecture](docs/motion-architecture.md) | Semantic transitions, interruption and accessibility |
+| [Spatial UI architecture](docs/spatial-ui-architecture.md) | Contextual surfaces and projection identity |
+| [Digital materials](docs/digital-materials.md) | Crystal, mineral, raised and luminous surfaces |
+| [Progressive enhancement](docs/progressive-enhancement.md) | Capability levels, performance and rollout gates |
+| [Technology adoption record](templates/technology-adoption.md) | Consumer evidence, approval and rollback |
 
 ## Consume the design system
 
