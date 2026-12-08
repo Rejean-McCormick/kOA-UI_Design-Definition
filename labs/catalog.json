@@ -1,0 +1,41 @@
+{
+  "schemaVersion": 1,
+  "status": "experimental",
+  "labs": [
+    {
+      "id": "initkoa",
+      "label": "initkoa.org",
+      "role": "Public ecosystem gateway",
+      "status": "active",
+      "scope": null
+    },
+    {
+      "id": "konnaxion",
+      "label": "Konnaxion",
+      "role": "Collaboration",
+      "status": "starter",
+      "scope": null
+    },
+    {
+      "id": "orgo",
+      "label": "Orgo",
+      "role": "Operational workspace",
+      "status": "starter",
+      "scope": "orgo"
+    },
+    {
+      "id": "konstellation",
+      "label": "Konstellation",
+      "role": "Knowledge exploration",
+      "status": "starter",
+      "scope": "konstellation"
+    },
+    {
+      "id": "konstellation-light",
+      "label": "Konstellation Light",
+      "role": "Lightweight exploration",
+      "status": "starter",
+      "scope": "konstellation-light"
+    }
+  ]
+}

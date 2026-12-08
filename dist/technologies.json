@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "version": "0.4.0",
-  "evidencePolicy": "Reported observations are inherited from the prior public-source review; inferred means platform capability, not confirmed installation. No fresh manifest/lockfile audit was performed for this release. Recommendations are adoption policies, not installed dependencies.",
+  "version": "0.9.4",
+  "evidencePolicy": "Reported observations are inherited from the prior public-source review; inferred means platform capability, not confirmed installation. No fresh manifest/lockfile audit was performed for this release. Recommendations are adoption policies, not installed dependencies. HomePage manifest observations are from the supplied 2026-12-06 snapshot; ranges are declarations, not resolved versions. v0.9 context archive adds documented stack evidence; see style-profiles.json. Kor Compose is documented, not a verified installation. Source manifest evidence is now in style-profiles.json/source-cohorts.json; no installed dependency audit or runtime claim.",
   "applications": {
     "orgo": {
       "label": "Orgo",
@@ -27,8 +27,19 @@
       "label": "Kor",
       "role": "smartphone-interface",
       "source": null,
-      "observations": [],
-      "verification": "Frontend framework unresolved; verify native/web/hybrid platform, manifest, supported OS versions and accessibility APIs before choosing adapters."
+      "observations": [
+        {
+          "technology": "kotlin",
+          "evidence": "reported",
+          "snapshot": "kOA_contexte_20261207_004040_b5c33fa0.zip:repositories/kor-9c71fc56/docs/37_TECHNOLOGY_STACK.md"
+        },
+        {
+          "technology": "jetpack-compose",
+          "evidence": "reported",
+          "snapshot": "kOA_contexte_20261207_004040_b5c33fa0.zip:repositories/kor-9c71fc56/docs/37_TECHNOLOGY_STACK.md"
+        }
+      ],
+      "verification": "Documented Android Kotlin/Compose; confirm actual Gradle manifests and runtime. Kor has no palette entry."
     },
     "ekole": {
       "label": "Ékole",
@@ -177,6 +188,79 @@
         }
       ],
       "verification": "Related shell reference, not an additional palette entry. Verify current manifest and appearance authority integration."
+    },
+    "homepage": {
+      "label": "HomePage — initkoa.org",
+      "role": "public-ecosystem-gateway",
+      "source": "https://initkoa.org",
+      "observations": [
+        {
+          "technology": "next",
+          "evidence": "reported",
+          "declaredVersion": "14.2.35",
+          "snapshot": "znapshot_HomePage_12060901.zip:package.json"
+        },
+        {
+          "technology": "react",
+          "evidence": "reported",
+          "declaredVersion": "18.2.0",
+          "snapshot": "znapshot_HomePage_12060901.zip:package.json"
+        },
+        {
+          "technology": "typescript",
+          "evidence": "reported",
+          "declaredVersion": "5.9.3",
+          "snapshot": "znapshot_HomePage_12060901.zip:package.json"
+        },
+        {
+          "technology": "tailwind",
+          "evidence": "reported",
+          "declaredVersion": "^3.4.1",
+          "snapshot": "znapshot_HomePage_12060901.zip:package.json"
+        },
+        {
+          "technology": "lucide",
+          "evidence": "reported",
+          "declaredVersion": "^0.468.0",
+          "snapshot": "znapshot_HomePage_12060901.zip:package.json"
+        },
+        {
+          "technology": "mdx",
+          "evidence": "reported",
+          "declaredVersion": "^3.1.1",
+          "snapshot": "znapshot_HomePage_12060901.zip:package.json"
+        },
+        {
+          "technology": "postcss",
+          "evidence": "reported",
+          "declaredVersion": "^8.4.24",
+          "snapshot": "znapshot_HomePage_12060901.zip:package.json"
+        }
+      ],
+      "verification": "Manifest inspected in znapshot_HomePage_12060901.zip. Runtime and deployed rendering not verified."
+    },
+    "konnaxion": {
+      "label": "Konnaxion",
+      "role": "browser-shell",
+      "source": "https://github.com/Rejean-McCormick/Konnaxion",
+      "observations": [
+        {
+          "technology": "next",
+          "evidence": "reported",
+          "snapshot": "kOA context: Konnaxion v14 Full-Stack Technical Specification"
+        },
+        {
+          "technology": "react",
+          "evidence": "reported",
+          "snapshot": "kOA context: Konnaxion v14 Full-Stack Technical Specification"
+        },
+        {
+          "technology": "typescript",
+          "evidence": "reported",
+          "snapshot": "kOA context: Konnaxion v14 Full-Stack Technical Specification"
+        }
+      ],
+      "verification": "Confirm current package and host routing before shared React adoption."
     }
   },
   "technologies": [
@@ -187,7 +271,9 @@
       "policy": "retain",
       "targets": [
         "orgo",
-        "koali-spaces"
+        "koali-spaces",
+        "homepage",
+        "konnaxion"
       ],
       "purpose": "Persistent layouts and route-level composition",
       "fallback": "Keep current supported implementation; no migration mandated.",
@@ -201,7 +287,9 @@
       "policy": "retain",
       "targets": [
         "orgo",
-        "koali-spaces"
+        "koali-spaces",
+        "homepage",
+        "konnaxion"
       ],
       "purpose": "State-driven composition, portals and focus-aware inspectors",
       "fallback": "Keep current supported implementation; no migration mandated.",
@@ -215,7 +303,9 @@
       "policy": "retain",
       "targets": [
         "orgo",
-        "koali-spaces"
+        "koali-spaces",
+        "homepage",
+        "konnaxion"
       ],
       "purpose": "Typed appearance and view contracts",
       "fallback": "Keep current supported implementation; no migration mandated.",
@@ -442,7 +532,8 @@
         "uckk",
         "konstellation",
         "konstellation-light",
-        "koali-spaces"
+        "koali-spaces",
+        "homepage"
       ],
       "purpose": "Accessible native controls and landmarks",
       "fallback": "Platform equivalent or solid, semantic baseline.",
@@ -460,7 +551,8 @@
         "uckk",
         "konstellation",
         "konstellation-light",
-        "koali-spaces"
+        "koali-spaces",
+        "homepage"
       ],
       "purpose": "Portable visual primitives and theme tokens",
       "fallback": "Platform equivalent or solid, semantic baseline.",
@@ -478,7 +570,8 @@
         "uckk",
         "konstellation",
         "konstellation-light",
-        "koali-spaces"
+        "koali-spaces",
+        "homepage"
       ],
       "purpose": "State, event handling and progressive enhancement",
       "fallback": "Platform equivalent or solid, semantic baseline.",
@@ -496,7 +589,8 @@
         "uckk",
         "konstellation",
         "konstellation-light",
-        "koali-spaces"
+        "koali-spaces",
+        "homepage"
       ],
       "purpose": "Distribute centrally generated appearance roles",
       "fallback": "Platform equivalent or solid, semantic baseline.",
@@ -514,7 +608,8 @@
         "uckk",
         "konstellation",
         "konstellation-light",
-        "koali-spaces"
+        "koali-spaces",
+        "homepage"
       ],
       "purpose": "Crisp icons, geometry and accessible small graphs",
       "fallback": "Platform equivalent or solid, semantic baseline.",
@@ -532,7 +627,8 @@
         "uckk",
         "konstellation",
         "konstellation-light",
-        "koali-spaces"
+        "koali-spaces",
+        "homepage"
       ],
       "purpose": "Stable architectural composition",
       "fallback": "Platform equivalent or solid, semantic baseline.",
@@ -550,7 +646,8 @@
         "uckk",
         "konstellation",
         "konstellation-light",
-        "koali-spaces"
+        "koali-spaces",
+        "homepage"
       ],
       "purpose": "Respect user preferences and preserve usability",
       "fallback": "Platform equivalent or solid, semantic baseline.",
@@ -569,7 +666,8 @@
         "uckk",
         "konstellation",
         "konstellation-light",
-        "koali-spaces"
+        "koali-spaces",
+        "homepage"
       ],
       "purpose": "One appearance authority; native consumers use JSON",
       "fallback": "Platform equivalent or solid, semantic baseline.",
@@ -587,7 +685,8 @@
         "uckk",
         "konstellation",
         "konstellation-light",
-        "koali-spaces"
+        "koali-spaces",
+        "homepage"
       ],
       "purpose": "Perceptual derived effects using canonical brand and companion values",
       "fallback": "Static generated HEX tokens",
@@ -605,7 +704,8 @@
         "uckk",
         "konstellation",
         "konstellation-light",
-        "koali-spaces"
+        "koali-spaces",
+        "homepage"
       ],
       "purpose": "Localized crystal overlays",
       "fallback": "Opaque crystal tint",
@@ -641,7 +741,8 @@
         "uckk",
         "konstellation",
         "konstellation-light",
-        "koali-spaces"
+        "koali-spaces",
+        "homepage"
       ],
       "purpose": "Panel-aware density and shared alignment",
       "fallback": "Responsive Grid/Flexbox",
@@ -659,7 +760,8 @@
         "uckk",
         "konstellation",
         "konstellation-light",
-        "koali-spaces"
+        "koali-spaces",
+        "homepage"
       ],
       "purpose": "Contextual tools and native overlay behavior",
       "fallback": "Accessible explicit panel or dialog",
@@ -677,7 +779,8 @@
         "uckk",
         "konstellation",
         "konstellation-light",
-        "koali-spaces"
+        "koali-spaces",
+        "homepage"
       ],
       "purpose": "Attach nonessential inspectors to relevant objects",
       "fallback": "Positioned or docked inspector",
@@ -695,7 +798,8 @@
         "uckk",
         "konstellation",
         "konstellation-light",
-        "koali-spaces"
+        "koali-spaces",
+        "homepage"
       ],
       "purpose": "Continuity across compatible DOM state or route changes",
       "fallback": "Immediate change with restored focus",
@@ -713,7 +817,8 @@
         "uckk",
         "konstellation",
         "konstellation-light",
-        "koali-spaces"
+        "koali-spaces",
+        "homepage"
       ],
       "purpose": "Interruptible state and spatial transitions",
       "fallback": "Immediate state change",
@@ -762,7 +867,8 @@
         "uckk",
         "konstellation",
         "konstellation-light",
-        "koali-spaces"
+        "koali-spaces",
+        "homepage"
       ],
       "purpose": "Screenshot, interaction and cross-browser regression",
       "fallback": "Existing test runner plus manual verification",
@@ -780,7 +886,8 @@
         "uckk",
         "konstellation",
         "konstellation-light",
-        "koali-spaces"
+        "koali-spaces",
+        "homepage"
       ],
       "purpose": "Automated accessibility checks",
       "fallback": "Manual accessibility checks still required",
@@ -807,7 +914,8 @@
       "policy": "optional",
       "targets": [
         "orgo",
-        "koali-spaces"
+        "koali-spaces",
+        "homepage"
       ],
       "purpose": "Shared layout and spring animation where native CSS is insufficient",
       "fallback": "CSS/WAAPI",
@@ -823,7 +931,8 @@
         "ekole",
         "uckk",
         "konstellation-light",
-        "koali-spaces"
+        "koali-spaces",
+        "homepage"
       ],
       "purpose": "Reusable isolated widgets across hosts",
       "fallback": "Semantic HTML and CSS",
@@ -866,7 +975,8 @@
       "policy": "optional",
       "targets": [
         "orgo",
-        "konstellation"
+        "konstellation",
+        "homepage"
       ],
       "purpose": "Scales, layouts and custom semantic visualization",
       "fallback": "Native SVG / existing layouts",
@@ -895,7 +1005,8 @@
       "targets": [
         "orgo",
         "ekole",
-        "koali-spaces"
+        "koali-spaces",
+        "homepage"
       ],
       "purpose": "Bounded state-driven vector animation",
       "fallback": "Static SVG plus text state",
@@ -934,7 +1045,8 @@
       "layer": "rendering",
       "policy": "experimental",
       "targets": [
-        "konstellation"
+        "konstellation",
+        "homepage"
       ],
       "purpose": "Specialized 3D spatial exploration",
       "fallback": "2D DOM/SVG/Canvas; disable on unsupported or low-power devices.",
@@ -974,12 +1086,91 @@
       "layer": "rendering",
       "policy": "experimental",
       "targets": [
-        "konstellation"
+        "konstellation",
+        "homepage"
       ],
       "purpose": "Experimental GPU computation, procedural crystal and lighting",
       "fallback": "2D DOM/SVG/Canvas; disable on unsupported or low-power devices.",
       "reference": "https://www.w3.org/TR/webgpu/",
       "adoptionGate": "Feature flag, prototype benchmark, accessibility equivalent, capability check and explicit approval; never a baseline dependency."
+    },
+    {
+      "id": "tailwind",
+      "name": "tailwindcss",
+      "layer": "frontend",
+      "policy": "retain",
+      "targets": [
+        "homepage"
+      ],
+      "purpose": "Implement native frontend integration with shared appearance contracts.",
+      "fallback": "Use semantic HTML and CSS if unavailable.",
+      "adoptionGate": "Preserve existing manifest and verify consumer build and accessibility.",
+      "reference": "https://v3.tailwindcss.com/docs"
+    },
+    {
+      "id": "lucide",
+      "name": "lucide-react",
+      "layer": "frontend",
+      "policy": "retain",
+      "targets": [
+        "homepage"
+      ],
+      "purpose": "Implement native frontend integration with shared appearance contracts.",
+      "fallback": "Use semantic HTML and CSS if unavailable.",
+      "adoptionGate": "Preserve existing manifest and verify consumer build and accessibility.",
+      "reference": "https://lucide.dev/guide/"
+    },
+    {
+      "id": "mdx",
+      "name": "@mdx-js/react",
+      "layer": "frontend",
+      "policy": "retain",
+      "targets": [
+        "homepage"
+      ],
+      "purpose": "Implement native frontend integration with shared appearance contracts.",
+      "fallback": "Use semantic HTML and CSS if unavailable.",
+      "adoptionGate": "Preserve existing manifest and verify consumer build and accessibility.",
+      "reference": "https://mdxjs.com/"
+    },
+    {
+      "id": "postcss",
+      "name": "postcss",
+      "layer": "frontend",
+      "policy": "retain",
+      "targets": [
+        "homepage"
+      ],
+      "purpose": "Implement native frontend integration with shared appearance contracts.",
+      "fallback": "Use semantic HTML and CSS if unavailable.",
+      "adoptionGate": "Preserve existing manifest and verify consumer build and accessibility.",
+      "reference": "https://postcss.org/"
+    },
+    {
+      "id": "kotlin",
+      "name": "Kotlin",
+      "layer": "native-ui",
+      "purpose": "Kor Android native design mapping",
+      "fallback": "Native accessible platform controls",
+      "adoptionGate": "Confirm Gradle manifest, version and Android UI tests before adoption",
+      "reference": "https://kotlinlang.org/",
+      "policy": "retain",
+      "targets": [
+        "kor"
+      ]
+    },
+    {
+      "id": "jetpack-compose",
+      "name": "Jetpack Compose",
+      "layer": "native-ui",
+      "purpose": "Kor Android native design mapping",
+      "fallback": "Native accessible platform controls",
+      "adoptionGate": "Confirm Gradle manifest, version and Android UI tests before adoption",
+      "reference": "https://developer.android.com/compose",
+      "policy": "retain",
+      "targets": [
+        "kor"
+      ]
     }
   ]
 }

@@ -5,7 +5,7 @@ import { technologyRegistry, validateTechnology, technologyArtifacts } from '../
 import { registry } from '../scripts/build.mjs';
 const check=r=>validateTechnology(r,registry());
 test('technology registry valid and separate from appearance',()=>assert.deepEqual(check(technologyRegistry()),[]));
-test('Kor has no inferred framework or palette entry',()=>{const r=technologyRegistry();assert.equal(r.applications.kor.observations.length,0);assert.equal(Object.hasOwn(registry().systems,'kor'),false);});
+test('Kor documented native stack has no palette entry',()=>{const r=technologyRegistry();assert.deepEqual(r.applications.kor.observations.map(o=>o.technology),['kotlin','jetpack-compose']);assert.ok(r.applications.kor.observations.every(o=>o.evidence==='reported'));assert.equal(Object.hasOwn(registry().systems,'kor'),false);});
 test('duplicate technology IDs rejected',()=>{const r=technologyRegistry();r.technologies.push(r.technologies[0]);assert.ok(check(r).some(e=>e.includes('Duplicate technology')));});
 test('unknown application targets rejected',()=>{const r=technologyRegistry();r.technologies[0].targets.push('missing');assert.ok(check(r).some(e=>e.includes('unknown target')));});
 test('unsupported installed evidence rejected',()=>{const r=technologyRegistry();r.applications.orgo.observations[0].evidence='verified';assert.ok(check(r).some(e=>e.includes('unsupported evidence')));});

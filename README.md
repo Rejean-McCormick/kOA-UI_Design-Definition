@@ -1,93 +1,91 @@
-# kOA Ambient UI
+# kOA UI Design Definition — Facet
 
-**One visual identity. Multiple systems. Context-aware interfaces.**
+**Official selected visual design · Facet 0.8.0 · Ambient Futurism**
 
-A framework-independent design language for the kOA ecosystem: Ambient Futurism, restrained crystal materiality, architectural geometry, semantic motion and continuous brand presence. Its chromatic model is aligned in principle with Kin City: a common brand color paired with a system-specific companion where applicable.
+One visual identity. Multiple systems. Context-aware interfaces.
 
-> Status: v0.4.0 — working reference implementation and proposed design specification. Exact Kin City sector-to-system color mappings have not been verified. No companion color is presented as official. The draft includes a precise proposed companion palette; unassigned systems use the brand-only fallback.
+Facet is the design selected by the repository owner on 2026-12-06. It replaces the earlier visual candidates as the reference for new designs and migrations. The selected reference is the authored v0.8.0 interface, not a combination of the experimental variants.
 
-## Scope
+- **Material Intelligence:** ceramic mineral surfaces, graphite, confined optical material and neutral shadows.
+- **Semantic Purity:** meaningful information, explicit graph relations and context-driven interaction.
+- **Architectural Calm:** measured type, generous but disciplined spacing, selective asymmetric geometry and restrained teal accents.
 
-Palette scope: Orgo · Ékole · UCKK · Konstellation · Konstellation Light. The separate mobile interface profile remains in the UI documentation. Other independently themed systems can be added to the registry without changing the architecture. This repository owns **appearance contracts only**; it does not own application data, authorization, business logic or user intent. No frontend migration is required.
+The brand is always `#1E6864`. Companion color values and their Kin City mapping status are unchanged: all five assignments remain proposed pending independent verification and approval. Visual-design selection is not a color-mapping approval, release-tag authorization, or consumer deployment. The preview mark and optical sculpture remain provisional assets; the approved design does not establish a new official logo.
+
+## Release 0.9.0 — shared implementation and documentation
+
+The approved Facet 0.8.0 visual reference is unchanged. [Shared style families](docs/shared-style-families.md) define central reuse and [Facet Documentation](docs/facet-documentation.md) defines the Wiki-to-Pages pipeline. `registry/style-profiles.json` binds each reviewed context to shared implementation families and existing appearance scopes; no duplicate palettes. The supplied context contains 65 repository directories, of which selected interfaces have been assessed; no exhaustive manifest audit is claimed.
+
+[Local documentation preview](documentation/preview/index.html) · [GitHub Wiki](https://github.com/Rejean-McCormick/kOA-UI_Design-Definition/wiki) · [Publication setup](docs/facet-documentation.md). The public Pages link will be activated after first confirmed deployment.
+
+## Release 0.9.4 — shared workspaces
+
+[Ant Design workspace adoption](docs/antd-workspace-adoption.md) defines the common Konnaxion and Koali Spaces source integration. Build and runtime qualification remain local gates.
 
 ## Start here
 
-Requires Node.js 20+ for the generator and tests. No npm dependencies or external assets are needed.
+Requires Node.js 20+; no npm dependencies are required for the core. The optional documentation engine uses Python and pinned requirements.
 
 ```sh
 npm run build
 npm run validate
 npm run check
 npm test
+npm run lab
 ```
 
-To explore the interactive reference UI, serve the repository locally:
+Open **http://127.0.0.1:8080/reference/facet/** (the server root also opens Facet). The reference supports five application contexts, light and dark, responsive layouts, search, reading, object selection, and graph/list projections. No visual configuration is required. The reference is a standalone UI with illustrative content, not an installed copy of any consumer application.
 
-```sh
-npm run preview
-# Open http://localhost:8080/examples/
-```
+| Entry point | Status | Purpose |
+| --- | --- | --- |
+| [Facet reference](reference/facet/index.html) | **Selected / official** | Executable visual specification |
+| [Facet specification](docs/facet-design.md) | **Normative** | Design decisions and adoption contract |
+| [Selection record](design-selection.json) | **Selected / official** | Decision, source and remaining gates |
+| [Reference screenshots](reference/facet/screenshots/README.md) | Evidence | Original approved candidate captures |
+| [Design Lab](labs/index.html) | Research only | Five application labs and six workshops |
+| [Historical alternatives](labs/archive/index.html) | Superseded / research only | Original Prism, Atlas, Aura, Quiet, Clean, Architectural, Editorial, Console, Gallery, Flat and earlier UI |
+| [Compatibility showcase](showcase/index.html) | Legacy | v0.5 component contracts for existing consumers |
 
-Alternatively open `examples/index.html` directly; use the local server if your browser blocks local assets. The preview is a design sandbox, not a running copy of any kOA system.
-
-## The single appearance authority
-
-**Edit only `registry/appearance.json` to change colors.** It contains the fixed ecosystem brand, every system's companion assignment and Kin City reference, both appearance modes, shared semantic colors and foundational tokens. The generated `dist/` files are committed build artifacts, not additional authorities.
-
-For each approved companion assignment, set `companion` to its exact six-digit hex value, set `kinCitySector` to the verified sector identifier/reference, and change `status` to `approved`. Use `proposed` with a companion HEX and a null sector for previewable draft colors. Use `pending` with both values null for an unassigned system. Pending systems resolve generic companion tokens to the brand for component compatibility. Konstellation and Konstellation Light have separate registry entries; identical companion assignments are allowed if approved.
-
-Run `npm run build` after a change. `npm run check` rejects stale outputs. `npm run validate:release` rejects all unapproved mappings. The default CI permits draft iteration but release tags require approval of all registered mappings.
-
-## Repository map
+## Authority and repository map
 
 | Path | Purpose |
 | --- | --- |
-| `registry/appearance.json` | Canonical palette, system registry, tokens |
-| `scripts/build.mjs` | Deterministic generator, validation and contrast checks |
-| `dist/` | Generated CSS, SCSS, JSON and JS artifacts |
-| `adapters/primitives.css` | Portable reference materials, controls, motion and focus |
-| `adapters/antd.mjs` | Ant Design 5 configuration factory |
-| `docs/design-language.md` | Normative visual and behavioral principles |
-| `docs/application-profiles.md` | Six application profiles and technology opportunities |
-| `docs/integration.md` | Integration contracts and framework recipes |
-| `docs/governance.md` | Ownership, versioning and rollout |
-| `docs/quality.md` | Accessibility, performance and acceptance criteria |
-| `examples/` | Interactive browser reference |
-| `tests/` | Automated registry, contrast, generation and adapter tests |
+| `registry/appearance.json` | Sole editable color and shared appearance-token authority; selected Facet neutrals |
+| `dist/` | Deterministically generated CSS, JSON, SCSS and JS; do not edit |
+| `components/facet.css` | Selected reference layout and component styling |
+| `reference/facet/` | Selected runnable HTML/JS, illustrative content, evidence |
+| `components/reference.css`, `adapters/` | Backward-compatible reference contracts and framework recipes; not the selected visual reference |
+| `registry/technologies.json` | Separate technology policy/evidence registry (59 technologies, 9 profiles) |
+| `docs/` | Normative design, integration, rendering, quality and governance |
+| `labs/` | Experimental and historical material, never a competing normative design |
+| `tests/` | Appearance, technology, semantic integrity and design selection checks |
 
-## UI technology architecture
+### Consume Facet
 
-`registry/technologies.json` is the single technology policy registry: reported/inferred application stacks are separate from core, recommended, optional and experimental technology policies. The generated `dist/technology-catalog.md` and `dist/technologies.json` are read-only artifacts. No additional frontend runtime dependencies are installed by this release.
+Use a pinned copy of the generated appearance artifacts. Load `dist/tokens.css` and implement the components using the [Facet specification](docs/facet-design.md) and [reference source](components/facet.css). The reference stylesheet is a standalone-document layout, with global selectors; adapt/scoped-port it to existing apps instead of blindly importing it over legacy styles. Existing adapters and CSS exports remain available for compatibility, but are not sufficient to claim Facet visual conformance. Native applications use the same tokens, not browser CSS.
 
-| Specification | Purpose |
-| --- | --- |
-| [Technology stack](docs/technology-stack.md) | Application baseline, verification and adoption priorities |
-| [Technology registry](docs/technology-registry.md) | Policy and evidence rules; generated catalog |
-| [Rendering architecture](docs/rendering-architecture.md) | DOM, SVG, Canvas, workers and GPU selection |
-| [Motion architecture](docs/motion-architecture.md) | Semantic transitions, interruption and accessibility |
-| [Spatial UI architecture](docs/spatial-ui-architecture.md) | Contextual surfaces and projection identity |
-| [Digital materials](docs/digital-materials.md) | Crystal, mineral, raised and luminous surfaces |
-| [Progressive enhancement](docs/progressive-enhancement.md) | Capability levels, performance and rollout gates |
-| [Technology adoption record](templates/technology-adoption.md) | Consumer evidence, approval and rollback |
+Scope existing systems using `data-koa-system`; use `data-koa-theme="light"` or `dark` on the themed document or application context. HomePage, Kor and Konnaxion do not acquire companion entries merely because they host an interface. Kor stays completely outside the palette registry. The design applies across the ecosystem, while application profiles and verified stack constraints remain separate. HomePage is the first integrated consumer; this release records its successful local production build, not a new application change.
 
-## Consume the design system
+### Chromatic release gate
 
-Load `dist/tokens.css` followed by `adapters/primitives.css` (optional reference components). Set the application identity and appearance on its root, for example:
+`npm run validate:release` remains intentionally blocked until every registered companion has a verified Kin City mapping. To approve one, verify its exact HEX and source, record `kinCitySector`, set `status` to `approved`, and regenerate. Do not infer a sector or claim approval from Facet selection. CI continues to enforce this for release tags. No package publication, Git tag, consumer deployment, or licensing decision is implied by this consolidation.
 
-```html
-<main class="koa-ui" data-koa-system="orgo" data-koa-theme="dark">
-  <section class="koa-panel koa-shell">
-    <h1>Operations</h1>
-    <button class="koa-button koa-primary">Open work item</button>
-    <button class="koa-button koa-companion">Explore context</button>
-  </section>
-</main>
-```
+### Specifications
 
-Use the generated JSON or JS module for non-CSS consumers. The reference package is private by default; adopt it through a pinned Git revision, vendored release artifacts or an internal package. Publication and licensing are deliberately left to the repository owner. No license has been assigned in this starter.
+[Facet design](docs/facet-design.md) · [Design language](docs/design-language.md) · [Chromatic system](docs/chromatic-system.md) · [Visual noise governance](docs/visual-noise-governance.md) · [Component contracts](docs/component-contracts.md) · [Application profiles](docs/application-profiles.md) · [Integration](docs/integration.md) · [HomePage](docs/homepage-integration.md) · [Governance](docs/governance.md) · [Quality](docs/quality.md)
 
-## Read next
+[Technology stack](docs/technology-stack.md) · [Technology registry](docs/technology-registry.md) · [Rendering](docs/rendering-architecture.md) · [Motion](docs/motion-architecture.md) · [Spatial UI](docs/spatial-ui-architecture.md) · [Materials](docs/digital-materials.md) · [Progressive enhancement](docs/progressive-enhancement.md)
 
-[Design language](docs/design-language.md) · [Application profiles](docs/application-profiles.md) · [Integration](docs/integration.md) · [Governance](docs/governance.md) · [Quality gate](docs/quality.md)
+Research alternatives are retained at their original lab paths and in `labs/archive/`, using frozen historical tokens where required to preserve their original appearance. Do not import research assets as production design contracts. See [Design Lab workflow](labs/README.md).
 
-See [Chromatic System](docs/chromatic-system.md) for exact palette roles and usage.
+## 0.9.1 — source-qualified integration staging
+
+[Consumer source review and cohorts](docs/consumer-adoption.md) · [Wiki publication](docs/facet-documentation.md). Facet 0.8.0 remains the sole selected visual identity. Runtime activation and deployment are not implied.
+
+## 0.9.2 — HomePage source integration
+
+See [HomePage integration](docs/homepage-integration.md) and the [adoption record](docs/homepage-facet-adoption.md). The reference visual version remains 0.8.0. Shared assets are regenerated by `scripts/vendor-homepage.py`.
+
+## 0.9.3 — HomePage gateway adoption record
+
+[HomePage Gateway 0.9.3.1 adoption](docs/homepage-facet-adoption.md) is locally build-validated according to the owner-provided transcript. Shared assets remain at 0.9.2 and the selected visual reference remains 0.8.0. No change to colors or shared CSS/React primitives; no re-vendoring is required. The complete visual/runtime audit and Pages publication are pending.

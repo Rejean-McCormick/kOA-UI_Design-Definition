@@ -5,7 +5,7 @@ These profiles translate one design language into domain-appropriate experiences
 | System ID | Expression | Observed / reported baseline | Enhancement focus |
 | --- | --- | --- | --- |
 | `orgo` | Operational | Next.js, TypeScript; operational views and inspectors | L1–L2, dense data and workflows |
-| `kor` | Mobile | Smartphone interface host; brand only; exact UI framework unverified | L1–L2, tactile interaction and accessibility |
+| `kor` | Mobile | Smartphone interface host; documented Kotlin / Jetpack Compose; brand only; manifests unverified | L1–L2, tactile interaction and accessibility |
 | `ekole` | Learning | Python-backed web interfaces; existing brand update | L1–L2, guided learning |
 | `uckk` | Campus | Moodle, custom theme and extensions | L1, institution-wide clarity |
 | `konstellation` | Cognitive | Astro, Svelte 5, Hyparquet, semantic projections | L1–L3, semantic morphing |
@@ -23,9 +23,9 @@ These profiles translate one design language into domain-appropriate experiences
 
 **Identity:** Kor is the kOA smartphone interface. Its profile defines mobile layout, interaction and accessibility; it consumes shared UI primitives directly.
 
-**UI surfaces:** mobile context, navigation, alerts and quick actions. Use a stable destination model, safe-area-aware layout, clear touch targets, short sheets and a restrained tactile hierarchy. Avoid assuming a web, native or hybrid framework.
+**UI surfaces:** mobile context, navigation, alerts and quick actions. Use a stable destination model, safe-area-aware layout, clear touch targets, short sheets and a restrained tactile hierarchy. The supplied Kor specification documents native Kotlin / Jetpack Compose; verify actual Gradle manifests and runtime before applying an adapter.
 
-**Technical translation:** if web/hybrid, use safe-area CSS env variables, Pointer Events and native dialogs or accessible sheets; if React Native/Flutter/native, consume generated JSON via the platform's theme system and use its native motion, accessibility and haptics APIs. Haptic feedback is opt-in and supplemental. Provide non-gesture alternatives and explicit feedback. Never force crystal blur on low-powered devices.
+**Technical translation:** consume generated JSON via Compose Material semantic roles; use native motion, accessibility and haptics APIs. Web projections are separate surfaces. Haptic feedback is opt-in and supplemental. Provide non-gesture alternatives and explicit feedback. Never force crystal blur on low-powered devices.
 
 **Acceptance:** no clipped content at safe-area boundaries, one-handed primary actions, accessible alternative to gestures, correct screen-reader focus, and usable offline/limited-connectivity state where the product supports it.
 
@@ -68,8 +68,16 @@ These profiles translate one design language into domain-appropriate experiences
 1. Central colors for registered systems; shared typography, focus, status and base surfaces across all six interfaces.
 2. Orgo and Konstellation: pilot operational and cognitive reference components.
 3. Ékole and UCKK: adopt with domain-specific content hierarchy and Moodle-compatible theming.
-4. Kor: implement native mapping after its actual frontend stack is verified.
+4. Kor: qualify the documented Compose stack and implement native token mapping.
 5. Konstellation Light: enforce a lightweight reference budget and visual compatibility.
 6. Introduce procedural graphics only where measurable user benefit justifies complexity.
 
 See [Technology stack](technology-stack.md) for the baseline evidence and adoption matrix. The [Technology registry](technology-registry.md) governs recommendations separately from installed dependencies.
+
+## HomePage — public ecosystem gateway
+
+HomePage uses the common Ambient UI contracts without its own chromatic scope. See [HomePage integration](homepage-integration.md).
+
+## Shared implementation
+
+See [Shared style families](shared-style-families.md) for the new documentary evidence and reuse matrix. The registry records exact archive references.

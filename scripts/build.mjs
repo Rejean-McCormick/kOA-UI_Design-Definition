@@ -39,8 +39,11 @@ export function validate(r,{release=false}={}) {
   for(const mode of ['light','dark']) {
     const t=r.themes[mode];
     if(!t){errors.push(`Missing theme: ${mode}`);continue;}
-    for(const k of ['canvas','surface','raised','text','muted','line','controlLine','focus','selection','crystalTint'])color(resolve(r,t[k]),`${mode}.${k}`);
+    for(const k of ['canvas','surface','raised','text','muted','line','controlLine','focus','selection','crystalTint','materialTop','materialRim','specimenBackground','specimenText','specimenMuted','specimenControl','specimenActionText'])color(resolve(r,t[k]),`${mode}.${k}`);
     for(const k of ['success','warning','danger','info'])color(t.status[k],`${mode}.status.${k}`);
+    for(const fg of ['specimenText','specimenMuted','specimenActionText'])ratio(t[fg],t.specimenBackground,`${mode} ${fg}/specimenBackground`);
+    ratio(t.specimenControl,t.specimenBackground,`${mode} specimenControl/specimenBackground`,3);
+    for(const k of ['facetShadow','facetFloat'])need(typeof t[k]==='string'&&t[k].length>0,`${mode}.${k}: neutral shadow required`);
     for(const bg of ['canvas','surface','raised','selection','crystalTint']) {
       for(const fg of ['text','muted'])ratio(resolve(r,t[fg]),resolve(r,t[bg]),`${mode} ${fg}/${bg}`);
       ratio(resolve(r,t.focus),resolve(r,t[bg]),`${mode} focus/${bg}`,3);

@@ -1,0 +1,583 @@
+{
+  "schemaVersion": 1,
+  "version": "0.9.4",
+  "appearanceAuthority": "registry/appearance.json",
+  "sourceArchive": "kOA_contexte_20261207_004040_b5c33fa0.zip",
+  "evidencePolicy": "Documentation evidence, not installed dependency audit; candidate families require manifest and runtime qualification. Unassessed repositories have no inferred UI stack. A family is not a palette. Six frontend snapshots have now been manifest/source reviewed; sourceQualification records local hashes, not installed dependencies.",
+  "families": {
+    "facet-web": {
+      "parent": null,
+      "artifact": "components/facet-shared.css",
+      "runtime": "HTML/CSS",
+      "status": "implemented",
+      "contract": "Shared scoped surfaces, actions, typography, focus and semantic graph presentation; no business state."
+    },
+    "react-web": {
+      "parent": "facet-web",
+      "artifact": "adapters/react/Facet.tsx",
+      "runtime": "React",
+      "status": "candidate",
+      "contract": "One component API for compatible React hosts; Next.js, Ant Design and Tauri/Vite remain host adapters."
+    },
+    "next-web": {
+      "parent": "react-web",
+      "artifact": "adapters/react/Facet.tsx",
+      "runtime": "Next.js App Router",
+      "status": "candidate",
+      "contract": "Share React primitives and SSR-safe composition, not routes or providers."
+    },
+    "antd-web": {
+      "parent": "next-web",
+      "artifact": "adapters/react/FacetAntd.ts",
+      "runtime": "Next.js + Ant Design",
+      "status": "candidate",
+      "contract": "Shared FacetAntd workspace adapter, neutral shell materials and existing provider bridges; local build/runtime qualification required.",
+      "workspaceArtifacts": [
+        "adapters/react/FacetAntd.ts",
+        "components/facet-workspace.css"
+      ],
+      "legacyArtifact": "adapters/antd.mjs"
+    },
+    "svelte-web": {
+      "parent": "facet-web",
+      "artifact": "adapters/svelte/FacetSurface.svelte",
+      "runtime": "Svelte 5 / Astro host",
+      "status": "candidate",
+      "contract": "Same CSS and semantic contract; native Svelte slots/state; CSP external styles."
+    },
+    "semantic-web": {
+      "parent": "facet-web",
+      "artifact": "components/facet-shared.css",
+      "runtime": "SVG / DOM",
+      "status": "implemented",
+      "contract": "Shared visual grammar for semantic graphs, stable IDs and declared edges; no common renderer implied."
+    },
+    "moodle-web": {
+      "parent": "facet-web",
+      "artifact": "adapters/moodle/facet.mustache",
+      "runtime": "Moodle renderer / Mustache",
+      "status": "candidate",
+      "contract": "Supported theme integration only; no Moodle core patch."
+    },
+    "compose-native": {
+      "parent": null,
+      "artifact": "dist/tokens.json",
+      "runtime": "Kotlin / Jetpack Compose",
+      "status": "contract-only",
+      "contract": "Map shared JSON tokens to Compose Material; no browser CSS, no new palette."
+    },
+    "tk-desktop": {
+      "parent": null,
+      "artifact": "dist/tokens.json",
+      "runtime": "Python / Tkinter",
+      "status": "contract-only",
+      "contract": "Shared token mapping and density; native controls; no React sharing."
+    },
+    "qt-desktop": {
+      "parent": null,
+      "artifact": "dist/tokens.json",
+      "runtime": "PySide6 / Qt Widgets",
+      "status": "contract-only",
+      "contract": "Shared token mapping only; no Tkinter replacement."
+    },
+    "facet-docs": {
+      "parent": "facet-web",
+      "artifact": "documentation/theme/facet-docs.css",
+      "runtime": "Static HTML",
+      "status": "implemented",
+      "contract": "One Markdown publication engine and reading layout across repositories."
+    }
+  },
+  "applications": {
+    "homepage": {
+      "repository": "HomePage-initkoa.org",
+      "family": "next-web",
+      "additionalFamilies": [],
+      "appearanceScope": null,
+      "evidenceStatus": "documented",
+      "evidence": [
+        {
+          "archivePath": "repositories/HomePage-initkoa.org-c10eaa20/docs/reading-db-upgrade/03-nextjs-reading-ui.md",
+          "lines": "17–21",
+          "sha256": "7f0bf7c1eecbeb564ba9afe2a8304fba26176e8f2f24ab6cb01b0838bfd1425d"
+        }
+      ],
+      "note": "Next.js 14.2.35 / React 18.2.0 source cohort. Local production build reported successful for gateway 0.9.3.1 using shared assets 0.9.2. Runtime and visual qualification pending.",
+      "sourceQualification": {
+        "snapshot": "SmartDump_20261207_081927.zip",
+        "files": [
+          {
+            "path": "package.json",
+            "sha256": "e5b5ca24d7b52d7654be750f4fc5e3170aa87aca0f9dc563359622da886f886b"
+          },
+          {
+            "path": "app/layout.tsx",
+            "sha256": "d8f4a265232dc869dca50808e0b2aa97bf37029993d922b96d977a0909a1b350"
+          }
+        ],
+        "declaredDependencies": {
+          "next": "14.2.35",
+          "react": "18.2.0",
+          "react-dom": "18.2.0",
+          "typescript": "5.9.3"
+        },
+        "cohort": "react18-next14",
+        "status": "manifest-reviewed-runtime-not-qualified"
+      },
+      "adoptionEvidence": {
+        "gatewayVersion": "0.9.3.1",
+        "sharedArtifactVersion": "0.9.2",
+        "selectedVisualVersion": "0.8.0",
+        "date": "2026-12-07",
+        "evidenceType": "owner-reported-local-build-log",
+        "build": "passed",
+        "designCheck": "passed",
+        "lint": "passed-with-warnings",
+        "staticPages": 342,
+        "functionalChains": 24,
+        "runtimeVisualAudit": "pending",
+        "deployment": "not-performed",
+        "languageScope": "English only; French route preserved",
+        "gatewayOverlaySha256": "67c7c65e8e66537ba4123e8bc6e04d4079e68d229d29362b65ea40dce34aaa9b",
+        "gatewaySourceSha256": {
+          "app/page.tsx": "9ab097936e23ac3763c3e504085be55173fbe228e7f2574a67371abbb53be2b1",
+          "app/design/gateway.css": "2fff7eade34e4f4abf13c5ec4b5d177f16a34e08dcf6e8dcb86bd834b759d9f1",
+          "scripts/check-ambient-ui.mjs": "e3e26629e6644daaf00056de16548b60d2d5470fca6c3cd1d70435e67bf1d903",
+          "docs/gateway-editorial-refactor.md": "fa1aea8a24ae6433337687af0316591ede346fd00382ade7cb08febf7cfeeba4"
+        },
+        "evidenceNote": "Owner supplied successful installation and Next.js 14.2.35 production build transcript; not independently reproduced in this environment. No runtime, accessibility or deployment certification."
+      }
+    },
+    "konnaxion": {
+      "repository": "Konnaxion",
+      "family": "antd-web",
+      "additionalFamilies": [],
+      "appearanceScope": null,
+      "evidenceStatus": "documented",
+      "evidence": [
+        {
+          "archivePath": "repositories/Konnaxion-ec9cb6bd/docs/Technical-Reference/DocV14/Konnaxion v14 - Full-Stack Technical Specification.md",
+          "lines": "11, 396",
+          "sha256": "55a0d8de354f61d69fd55027a6ee18cb68f5c3d6576ec81635cce8a7e53bca6c"
+        }
+      ],
+      "note": "Next.js 15.5.27 / React 18.2.0 / Ant Design 5.26.2 confirmed. Shares Ant Design cohort with Koali Spaces; host-specific theme provider stays local.",
+      "sourceQualification": {
+        "snapshot": "SmartDump_20261207_081927.zip",
+        "files": [
+          {
+            "path": "frontend/package.json",
+            "sha256": "2fdbc1f313eb84343612373c2a19681944d54b190fbb69d19ee5e4d8dc4fa6e5"
+          },
+          {
+            "path": "frontend/app/layout.tsx",
+            "sha256": "ce398d5eae16e7692b12d47ebd2fe80c8a50a0a1b65ec453d3b7cfe3f6193f46"
+          }
+        ],
+        "declaredDependencies": {
+          "antd": "5.26.2",
+          "next": "15.5.27",
+          "react": "18.2.0",
+          "react-dom": "18.2.0",
+          "typescript": "^5.9.3"
+        },
+        "cohort": "react18-antd5-next15",
+        "status": "manifest-reviewed-runtime-not-qualified"
+      },
+      "workspaceAdoption": {
+        "version": "0.9.4",
+        "sharedArtifactVersion": "0.9.4",
+        "status": "source-integration-build-pending",
+        "appearanceScope": null
+      }
+    },
+    "orgo": {
+      "repository": "Orgo",
+      "family": "next-web",
+      "additionalFamilies": [],
+      "appearanceScope": "orgo",
+      "evidenceStatus": "prior-reported",
+      "evidence": [],
+      "note": "Next.js 16.3.4 / React 19.1.0 confirmed by apps/web/package.json. Runtime qualification required.",
+      "sourceQualification": {
+        "snapshot": "SmartDump_20261207_081927.zip",
+        "files": [
+          {
+            "path": "apps/web/package.json",
+            "sha256": "6373c1a109cdbb7b88cb9153bf7efed8f11f149c7ebcd32f1b8ddc5fdcd4dba1"
+          },
+          {
+            "path": "apps/web/src/styles.css",
+            "sha256": "1d6b9ff2b69ee532d1a7d81fb50a36d5d7ccdf34ffab7fb4657477107c726c0e"
+          }
+        ],
+        "declaredDependencies": {
+          "next": "16.3.4",
+          "react": "19.1.0",
+          "react-dom": "19.1.0",
+          "typescript": "5.8.3"
+        },
+        "cohort": "react19-next16",
+        "status": "manifest-reviewed-runtime-not-qualified"
+      }
+    },
+    "koali-spaces": {
+      "repository": "Koali-Spaces",
+      "family": "antd-web",
+      "additionalFamilies": [],
+      "appearanceScope": null,
+      "evidenceStatus": "documented",
+      "evidence": [
+        {
+          "archivePath": "repositories/Koali-Spaces-21ba902c/README.md",
+          "lines": "44",
+          "sha256": "9b99f07a98c3af9b969922e3f867e024f0bb62eb1451969015ed0f8dc738b836"
+        }
+      ],
+      "note": "Documented Next 15.5.24, React 18.2.0, Ant Design 5.26.2; do not assume Next 14 compatibility for all host code. Source snapshot reviewed 2026-12-07; see sourceQualification. No runtime certification.",
+      "sourceQualification": {
+        "snapshot": "SmartDump_20261207_081927.zip",
+        "files": [
+          {
+            "path": "package.json",
+            "sha256": "61ea66f68072f45a7a3bb259ca3f9b0bea23925b8c1f4e0ab3f6ade64728924e"
+          },
+          {
+            "path": "src/app/layout.tsx",
+            "sha256": "b1afa989ea1359eb3612bc43cdb66d205cc0b7c55ca15cc9a561277e6067a5ed"
+          }
+        ],
+        "declaredDependencies": {
+          "antd": "5.26.2",
+          "next": "15.5.24",
+          "react": "18.2.0",
+          "react-dom": "18.2.0",
+          "typescript": "5.9.3"
+        },
+        "cohort": "react18-antd5-next15",
+        "status": "manifest-reviewed-runtime-not-qualified"
+      },
+      "workspaceAdoption": {
+        "version": "0.9.4",
+        "sharedArtifactVersion": "0.9.4",
+        "status": "source-integration-build-pending",
+        "appearanceScope": null
+      }
+    },
+    "konstellation": {
+      "repository": "Konstellation",
+      "family": "svelte-web",
+      "additionalFamilies": [
+        "semantic-web"
+      ],
+      "appearanceScope": "konstellation",
+      "evidenceStatus": "documented",
+      "evidence": [
+        {
+          "archivePath": "repositories/Konstellation-cd8da366/docs/IMPLEMENTATION.md",
+          "lines": "23–34, 134",
+          "sha256": "a1d6762693e84d0b6dc3e946230e4b19cfad72320e4edc29af0cb9403ecfb241"
+        }
+      ],
+      "note": "Astro/Svelte, external CSS and strict CSP; graph grammar shared, no renderer transplant. Source snapshot reviewed 2026-12-07; see sourceQualification. No runtime certification.",
+      "sourceQualification": {
+        "snapshot": "SmartDump_20261207_081927.zip",
+        "files": [
+          {
+            "path": "package.json",
+            "sha256": "f37bd436796b74af7759be4c15c059ab5979a56aa70a77fbf4b0c5910ad5c6b5"
+          },
+          {
+            "path": "src/styles/global.css",
+            "sha256": "4a14139fe67a375347b737828e36278f650c974e1c16799fc38b37d72ff538f5"
+          }
+        ],
+        "declaredDependencies": {
+          "@astrojs/svelte": "9.0.1",
+          "astro": "7.3.5",
+          "svelte": "5.57.1"
+        },
+        "cohort": "svelte5-astro7",
+        "status": "manifest-reviewed-runtime-not-qualified"
+      }
+    },
+    "konstellation-light": {
+      "repository": "Konstellation-Light",
+      "family": "semantic-web",
+      "additionalFamilies": [
+        "tk-desktop"
+      ],
+      "appearanceScope": "konstellation-light",
+      "evidenceStatus": "documented",
+      "evidence": [
+        {
+          "archivePath": "repositories/Konstellation-Light-5d070809/README.md",
+          "lines": "26–31, 64–70",
+          "sha256": "03619a9ad3b01346befd40d178f86fa726bd7e27fc8cce04104e7c6381793bf7"
+        }
+      ],
+      "note": "Static web runtime plus separate Tkinter tools; existing Pages workflow must be preserved. Source snapshot reviewed 2026-12-07; see sourceQualification. No runtime certification.",
+      "sourceQualification": {
+        "snapshot": "SmartDump_20261207_081927.zip",
+        "files": [
+          {
+            "path": "light/src/index.html",
+            "sha256": "0bd7ef1582fa936b85b9c53f1315ae5225468dc2b7c08b7c9f2cc689636d720d"
+          }
+        ],
+        "declaredDependencies": {},
+        "cohort": "semantic-dom",
+        "status": "manifest-reviewed-runtime-not-qualified"
+      }
+    },
+    "ekole": {
+      "repository": "Ekole",
+      "family": "facet-web",
+      "additionalFamilies": [
+        "tk-desktop"
+      ],
+      "appearanceScope": "ekole",
+      "evidenceStatus": "documented",
+      "evidence": [
+        {
+          "archivePath": "repositories/Ekole-fa066701/README.md",
+          "lines": "7, 24",
+          "sha256": "cfbfb353ad179e1f6e69c1d7310d3a3670fa2c0f41ca875bdcb43d4f098de4f5"
+        },
+        {
+          "archivePath": "repositories/Ekole-fa066701/docs/PRF22_V06_IMPLEMENTATION.md",
+          "lines": "10–34",
+          "sha256": "59e087b7adbaf04d721857c05756c9f2251d6f3677cf8fc3c247737c229ea18d"
+        }
+      ],
+      "note": "Python-backed local web and separate Tkinter editor."
+    },
+    "ekole-quebec": {
+      "repository": "Ekole-Quebec",
+      "family": "facet-web",
+      "additionalFamilies": [],
+      "appearanceScope": "ekole",
+      "evidenceStatus": "documented",
+      "evidence": [
+        {
+          "archivePath": "repositories/Ekole-Quebec-9a04a108/README.md",
+          "lines": "11",
+          "sha256": "df284938c52fc5d855d41a37b3499885d91bfbcb002506dc8ee5f49661d9f0d9"
+        }
+      ],
+      "note": "Content pack inherits Ékole experience; no independent style definition."
+    },
+    "ekole-pastorale": {
+      "repository": "Ekole-Pastorale",
+      "family": "facet-web",
+      "additionalFamilies": [],
+      "appearanceScope": "ekole",
+      "evidenceStatus": "documented",
+      "evidence": [
+        {
+          "archivePath": "repositories/Ekole-Pastorale-98559e63/docs/MULTILINGUE_ARCHITECTURE.md",
+          "lines": "7",
+          "sha256": "122c21f27ac25c295e3c8f8d67b3087c0fef73c6003bb624cde8b0dbc5575a62"
+        }
+      ],
+      "note": "Content pack inherits Ékole experience; no independent style definition."
+    },
+    "uckk": {
+      "repository": "uckk-moodle",
+      "family": "moodle-web",
+      "additionalFamilies": [],
+      "appearanceScope": "uckk",
+      "evidenceStatus": "documented",
+      "evidence": [
+        {
+          "archivePath": "repositories/uckk-moodle-0cb54e37/docs/02_distribution_architecture.md",
+          "lines": "10–27",
+          "sha256": "073fa1224881542621639d180cab892126fd3927160dc0afd07938cac2a082ab"
+        }
+      ],
+      "note": "Moodle extension points; deployment version not confirmed."
+    },
+    "kor": {
+      "repository": "kor",
+      "family": "compose-native",
+      "additionalFamilies": [],
+      "appearanceScope": null,
+      "evidenceStatus": "documented",
+      "evidence": [
+        {
+          "archivePath": "repositories/kor-9c71fc56/docs/37_TECHNOLOGY_STACK.md",
+          "lines": "5–19",
+          "sha256": "192ab56f49805a61cc845dea4b43911a952971b5d617ac301fabe838766fe6dd"
+        },
+        {
+          "archivePath": "repositories/kor-9c71fc56/docs/05_IMPLEMENTATION_STATUS.md",
+          "lines": "9–17",
+          "sha256": "8a486cec0d6624aded90ba1424172d20e6baef16e308d5410ed4b5d4f8e5a3c8"
+        }
+      ],
+      "note": "Android native Compose specification and reported implementation; no palette entry or web runtime assumption."
+    },
+    "konnaxion-capsule-manager": {
+      "repository": "Konnaxion-Capsule-Manager",
+      "family": "react-web",
+      "additionalFamilies": [],
+      "appearanceScope": null,
+      "evidenceStatus": "documented",
+      "evidence": [
+        {
+          "archivePath": "repositories/Konnaxion-Capsule-Manager-fba17c25/docs/DOC-04_Konnaxion_Manager_Architecture.md",
+          "lines": "1187",
+          "sha256": "c8cd7b48d9ff2851507a96028ee3c2bd0542c128d95512aa01b5a8b8a3178e05"
+        }
+      ],
+      "note": "Tauri/React architecture target; implementation and packaging not qualified."
+    },
+    "koali-control-panel": {
+      "repository": "Koali-Control-Panel",
+      "family": "tk-desktop",
+      "additionalFamilies": [],
+      "appearanceScope": null,
+      "evidenceStatus": "documented",
+      "evidence": [
+        {
+          "archivePath": "repositories/Koali-Control-Panel-cadeade9/docs/architecture.md",
+          "lines": "5, 56",
+          "sha256": "8d2e8c317cdce48169a5a9d3d41c9247aabdef58ac3cb8c1e83e52f112bd4902"
+        }
+      ],
+      "note": "Tkinter control surface, separate from supervised products."
+    },
+    "gf-observatory": {
+      "repository": "GF_Observatory",
+      "family": "tk-desktop",
+      "additionalFamilies": [],
+      "appearanceScope": null,
+      "evidenceStatus": "documented",
+      "evidence": [
+        {
+          "archivePath": "repositories/GF_Observatory-a131f5b2/docs/OPERATIONS_WINDOWS.md",
+          "lines": "5",
+          "sha256": "a4674b915cfec80abe29294d79e90aee249b4ba5da6d5905d7548129c32271d2"
+        }
+      ],
+      "note": "Local Tkinter tooling; public status is a separate surface."
+    },
+    "gf-wordbench": {
+      "repository": "GF_Wordbench",
+      "family": "qt-desktop",
+      "additionalFamilies": [],
+      "appearanceScope": null,
+      "evidenceStatus": "documented",
+      "evidence": [
+        {
+          "archivePath": "repositories/GF_Wordbench-7741a872/docs/usage/GUI_REFERENCE.md",
+          "lines": "10",
+          "sha256": "dbd1c462908fdd994186467effd63dbe936831fc5d23be5caffd5569cd52efb1"
+        }
+      ],
+      "note": "PySide6/Qt Widgets; detached qualifier uses Tkinter, not a replacement for Qt."
+    },
+    "design-definition": {
+      "repository": "kOA-UI_Design-Definition",
+      "family": "facet-web",
+      "additionalFamilies": [],
+      "appearanceScope": null,
+      "evidenceStatus": "local-source",
+      "evidence": [],
+      "note": "Central owner; selected Facet reference and documentation engine."
+    },
+    "konnaxion-worlds": {
+      "repository": "Konnaxion-Worlds",
+      "family": null,
+      "additionalFamilies": [],
+      "appearanceScope": null,
+      "evidenceStatus": "documented",
+      "evidence": [
+        {
+          "archivePath": "repositories/Konnaxion-Worlds-ef63d29f/README.md",
+          "lines": "26",
+          "sha256": "6629fe15da0f8d8e1dbe17a3ee0238fcf7180f6284780571cc726a65d65c6139"
+        }
+      ],
+      "note": "Engine explicitly does not own browser shell. Documentation can consume Facet Docs; host owns UI."
+    },
+    "ecosystem": {
+      "repository": "kOA-Digital-Ecosystem",
+      "family": null,
+      "additionalFamilies": [
+        "facet-docs"
+      ],
+      "appearanceScope": null,
+      "evidenceStatus": "local-source",
+      "evidence": [],
+      "note": "C0 governance and documentation only; not a product UI or a palette."
+    }
+  },
+  "inventory": [
+    "Akor-bb929253",
+    "Arketype-5443fc77",
+    "BoKristal-803145ab",
+    "Daat-5aa95fe3",
+    "Ekole-Atelier-Images-24bcceff",
+    "Ekole-Pastorale-98559e63",
+    "Ekole-Quebec-9a04a108",
+    "Ekole-fa066701",
+    "EncyK-Publication-Orchestrator-ac4ace39",
+    "EncyKlopedia-5442ed76",
+    "GF_Observatory-a131f5b2",
+    "GF_RGL_AI_Compendium-d654cefc",
+    "GF_Wordbench-7741a872",
+    "Grammatical-Framework-audit-6a5cc025",
+    "Grammatical_Framework-Albanian-e017ee5a",
+    "HomePage-initkoa.org-c10eaa20",
+    "Inkuisite-4a060161",
+    "Interaction-Kernel-0006e817",
+    "Kamel-2247f148",
+    "Karacter-785c451d",
+    "KeyFlow-formulaires-0f0f6e33",
+    "KinCityV36-1e389361",
+    "Koali-Control-Panel-cadeade9",
+    "Koali-Scenario-Mosaic-04a751ef",
+    "Koali-Spaces-21ba902c",
+    "Kolor-4a3bc304",
+    "Kompiler-2bf6ae1f",
+    "Kompose-0e0fb3c7",
+    "Konductor-60e3b277",
+    "Konfid-c41b6cd4",
+    "Konnaxion-Capsule-Manager-fba17c25",
+    "Konnaxion-Universe-Worlds-Manager-3fd0a2e7",
+    "Konnaxion-Worlds-ef63d29f",
+    "Konnaxion-ec9cb6bd",
+    "KonnaxionDiag-c54061d6",
+    "Konstellation-Light-5d070809",
+    "Konstellation-Publisher-3f52e8ab",
+    "Konstellation-cd8da366",
+    "Kontainer-f21f4107",
+    "Kontexte-39d2aa3a",
+    "KorDiag-5e5e222e",
+    "Kristal-Authoring-Kit-a625380d",
+    "Kristal-Framework-e1b4d9f9",
+    "Kristal-GitHub-Bootstrap-edb34762",
+    "Kristal-Integration-Pack-41e4762f",
+    "Kristal-Manager-d1651fa6",
+    "LevelUpDiag-2c85bef7",
+    "LevelUpDiag-Koali-b088dbeb",
+    "LevelUpDiag-Kristal-Navigation-d7dabf29",
+    "LevelUpDiag_Skope-494aae42",
+    "SemantiK_Phrase_Ops_Console-f20397f5",
+    "UCKK_Publisher-5d01356e",
+    "UCKK_SecurityDiag-d1faf50f",
+    "Univers-Cite-Catho-3f14d16f",
+    "ars-magna-defluens-d60f5e40",
+    "diK-d8e8ff24",
+    "editorial-figure-engine-25fc2ee1",
+    "initkoa-docs-3431c48d",
+    "kOA-Digital-Ecosystem-3f25a9af",
+    "kOA-Digital-Ecosystem-GitHub-Audit-075aead2",
+    "kOA-Linux-Koali-7c23df93",
+    "kOADiag-22cd7109",
+    "kor-9c71fc56",
+    "mediatheque-references-ace0d486",
+    "uckk-moodle-0cb54e37"
+  ]
+}

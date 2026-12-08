@@ -1,0 +1,5 @@
+import test from 'node:test';import assert from 'node:assert/strict';import {readFileSync} from 'node:fs';
+const read=p=>readFileSync(new URL('../'+p,import.meta.url),'utf8');
+test('reference CSS uses declared shared tokens',()=>{const css=read('components/reference.css')+read('adapters/primitives.css'), tokens=read('dist/tokens.css'); const local=new Set([...css.matchAll(/(--koa-[\w-]+)\s*:/g)].map(m=>m[1]));for(const [,name] of css.matchAll(/var\((--koa-[\w-]+)\)/g)) assert.ok(local.has(name)||tokens.includes(name+':'),`Undefined CSS token: ${name}`);});
+test('HomePage and Kor have profiles, not independent palettes',()=>{const app=JSON.parse(read('registry/technologies.json')).applications;const palette=JSON.parse(read('registry/appearance.json')).systems;for(const name of ['homepage','kor']){assert.ok(app[name]);assert.ok(!Object.hasOwn(palette,name));}});
+test('historical showcase imports frozen palette and compatibility CSS',()=>{const html=read('showcase/index.html');for(const path of ['labs/archive/tokens-v0.7.css','adapters/primitives.css','components/reference.css'])assert.ok(html.includes('../'+path));});

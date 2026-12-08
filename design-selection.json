@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "version": "0.9.4",
+  "design": "Facet",
+  "status": "selected",
+  "decisionDate": "2026-12-06",
+  "approval": "Owner selected Facet v0.8.0 in design review. Visual direction only.",
+  "reference": "reference/facet/index.html",
+  "specification": "docs/facet-design.md",
+  "appearanceAuthority": "registry/appearance.json",
+  "stylesheet": "components/facet.css",
+  "research": "labs/index.html",
+  "consumerDeployment": "not performed",
+  "companionMappingStatus": "proposed; verification and release gate unchanged",
+  "provisionalAssets": [
+    "preview mark",
+    "Kristal optical illustration"
+  ],
+  "supersedes": [
+    "v0.5 universal visual reference",
+    "v0.6 composition studies",
+    "v0.7 material workshops"
+  ],
+  "selectedVisualVersion": "0.8.0",
+  "documentationProfile": "facet-docs",
+  "styleFamilyRegistry": "registry/style-profiles.json"
+}

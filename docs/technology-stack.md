@@ -1,13 +1,13 @@
 # Technology stack and adoption matrix
 
-Reported observations are inherited from the prior public-source review; inferred means platform capability, not confirmed installation. No fresh manifest/lockfile audit was performed for this release. Recommendations are adoption policies, not installed dependencies.
+Reported observations are inherited from the prior public-source review; inferred means platform capability, not confirmed installation. The supplied context archive adds documentary evidence; no current lockfile audit was performed. Recommendations are adoption policies, not installed dependencies.
 
 ## Application baselines
 
 | Interface | Reported or inferred stack | Recommended focus | Verification required |
 | --- | --- | --- | --- |
 | Orgo | Next.js, React, TypeScript | CSS layout, SVG workflows, contextual inspectors; optional Motion for React | Verify frontend manifest and route layout; preserve operational state and queue semantics. |
-| Kor | Unverified | Native platform capabilities after framework verification | Frontend framework unresolved; verify native/web/hybrid platform, manifest, supported OS versions and accessibility APIs before choosing adapters. |
+| Kor | Documented Kotlin / Jetpack Compose | Native token mapping, accessible semantic projections | Verify Gradle manifest, versions and Android runtime. |
 | Ékole | Python, Semantic HTML, CSS, JavaScript | HTML/CSS, SVG learning maps, native controls and WAAPI | Verify portal and teacher templates, runtime and offline behavior. |
 | UCKK | Moodle, PHP (inferred), SCSS (inferred), Mustache (inferred) | Theme SCSS/Mustache, accessible course formats; no core fork | Confirm deployed Moodle release, active theme and plugin manifests; PHP, SCSS and Mustache are platform-level capabilities, not audited local dependencies. |
 | Konstellation | Astro, Svelte 5, Hyparquet, Ajv, Playwright, Vitest | Native Svelte motion, SVG; benchmark Canvas/Workers, then GPU only if needed | Recheck package.json and lockfile; Svelte 5 was reported in the prior review. Do not infer graph renderer from the projection vocabulary. |
@@ -35,3 +35,5 @@ Reported observations are inherited from the prior public-source review; inferre
 | Koali Spaces | Existing appearance authority + Ant Design adapter | Contextual shell integration, not a new palette profile |
 
 See [Technology registry](technology-registry.md) and [Progressive enhancement](progressive-enhancement.md).
+
+See [Shared style families](shared-style-families.md) for documentary references and the reuse matrix.

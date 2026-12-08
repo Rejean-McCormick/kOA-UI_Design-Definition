@@ -1,0 +1,32 @@
+{
+  "checks": [
+    "initkoa: dark desktop",
+    "initkoa: light desktop",
+    "initkoa: phone frame + mobile viewport",
+    "konnaxion: dark desktop",
+    "konnaxion: light desktop",
+    "konnaxion: phone frame + mobile viewport",
+    "konnaxion: selection",
+    "orgo: dark desktop",
+    "orgo: light desktop",
+    "orgo: phone frame + mobile viewport",
+    "orgo: selection",
+    "konstellation: dark desktop",
+    "konstellation: light desktop",
+    "konstellation: phone frame + mobile viewport",
+    "konstellation: selection",
+    "konstellation-light: dark desktop",
+    "konstellation-light: light desktop",
+    "konstellation-light: phone frame + mobile viewport",
+    "konstellation-light: selection",
+    "initkoa: stable selection across projections and keyboard activation",
+    "initkoa: search and Escape focus return",
+    "initkoa: optical distortion, opacity, grayscale, motion",
+    "initkoa: review JSON export",
+    "initkoa: materials phone layout",
+    "initkoa: reset",
+    "initkoa: actual audit gallery"
+  ],
+  "errors": [],
+  "method": "Chromium via Playwright; HTML, CSS and JS inlined in set_content due to browser navigation restrictions in authoring environment. Not a live HomePage or local-server navigation test."
+}

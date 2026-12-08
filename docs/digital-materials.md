@@ -1,6 +1,6 @@
 # Digital materials
 
-Material appearance is derived from the shared appearance authority. Never add product-specific HEX values in shaders, styles, templates or vector assets. Use role-based tokens and generated foreground colors, not arbitrary local palettes. Color effects may derive from tokens but do not create a new identity. Companion colors remain proposed until Kin City mapping approval.
+Material appearance is derived from the shared appearance authority. Never add product-specific UI HEX values in shaders, styles, templates or vector assets. Illustrative artwork pigments may be defined within the artwork when they do not define UI roles or a new palette. Use role-based tokens and generated foreground colors, not arbitrary local palettes. Color effects may derive from tokens but do not create a new identity. Companion colors remain proposed until Kin City mapping approval.
 
 | Material | Functional use | Baseline | Optional enhancement |
 | --- | --- | --- | --- |
@@ -9,7 +9,7 @@ Material appearance is derived from the shared appearance authority. Never add p
 | Raised | Focused work, modal and layer distinction | Opaque raised surface + border | Shared elevation shadow |
 | Luminous | Active state and confirmed focus | Explicit icon/text/border | Localized token-derived light |
 
-Use the existing reference primitives first. A crystal layer should never make long text dependent on an unpredictable backdrop. Render focus above decorative masks, and use a solid border/control contrast where necessary. In opaque mode or unsupported browsers use the base tint. In forced colors let the platform choose usable system colors. No shader is required for crystal appearance.
+Use the selected [Facet material roles](facet-design.md) first. Earlier materials and optical studies are research or compatibility references, not mandatory enhancements. A crystal layer should never make long text dependent on an unpredictable backdrop. Render focus above decorative masks, and use a solid border/control contrast where necessary. In opaque mode or unsupported browsers use the base tint. In forced colors let the platform choose usable system colors. No shader is required for crystal appearance.
 
 ## Advanced effects
 

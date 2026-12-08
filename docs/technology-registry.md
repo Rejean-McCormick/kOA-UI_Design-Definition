@@ -12,7 +12,7 @@
 | optional | Adopt only for a specific demonstrated need |
 | experimental | Isolated proof of concept; no production requirement |
 
-Observation evidence: `reported` = inherited prior public-source review; `inferred` = platform capability only. No current lockfile audit is claimed. Absence from observations does not prove absence from an application. The runtime for Kor is unknown. Official documentation links describe capability, not adoption. Record verified dependency versions and exact file/commit references in the consuming application's adoption record.
+Observation evidence: `reported` = prior public-source review or supplied documentary evidence; `inferred` = platform capability only. No current lockfile audit is claimed. Absence from observations does not prove absence from an application. Kor documents Kotlin / Jetpack Compose; the installed version and runtime remain unverified. Official documentation links describe capability, not adoption. Record verified dependency versions and exact file/commit references in the consuming application's adoption record.
 
 ## Catalog
 

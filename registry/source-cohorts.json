@@ -1,0 +1,182 @@
+{
+  "schemaVersion": 1,
+  "snapshot": "SmartDump_20261207_081927.zip",
+  "records": [
+    {
+      "profile": "homepage",
+      "repository": "HomePage-initkoa.org",
+      "snapshotDirectory": "HomePage",
+      "cohort": "react18-next14",
+      "appearanceScope": null,
+      "declaredDependencies": {
+        "next": "14.2.35",
+        "react": "18.2.0",
+        "react-dom": "18.2.0",
+        "typescript": "5.9.3"
+      },
+      "sourceEvidence": [
+        {
+          "path": "package.json",
+          "sha256": "e5b5ca24d7b52d7654be750f4fc5e3170aa87aca0f9dc563359622da886f886b"
+        },
+        {
+          "path": "app/layout.tsx",
+          "sha256": "d8f4a265232dc869dca50808e0b2aa97bf37029993d922b96d977a0909a1b350"
+        }
+      ],
+      "runtimeStatus": "not-qualified",
+      "pagesPolicy": "verify-owner-and-visibility-before-enabling",
+      "adoptionEvidence": {
+        "gatewayVersion": "0.9.3.1",
+        "sharedArtifactVersion": "0.9.2",
+        "selectedVisualVersion": "0.8.0",
+        "date": "2026-12-07",
+        "evidenceType": "owner-reported-local-build-log",
+        "build": "passed",
+        "designCheck": "passed",
+        "lint": "passed-with-warnings",
+        "staticPages": 342,
+        "functionalChains": 24,
+        "runtimeVisualAudit": "pending",
+        "deployment": "not-performed",
+        "languageScope": "English only; French route preserved",
+        "gatewayOverlaySha256": "67c7c65e8e66537ba4123e8bc6e04d4079e68d229d29362b65ea40dce34aaa9b",
+        "gatewaySourceSha256": {
+          "app/page.tsx": "9ab097936e23ac3763c3e504085be55173fbe228e7f2574a67371abbb53be2b1",
+          "app/design/gateway.css": "2fff7eade34e4f4abf13c5ec4b5d177f16a34e08dcf6e8dcb86bd834b759d9f1",
+          "scripts/check-ambient-ui.mjs": "e3e26629e6644daaf00056de16548b60d2d5470fca6c3cd1d70435e67bf1d903",
+          "docs/gateway-editorial-refactor.md": "fa1aea8a24ae6433337687af0316591ede346fd00382ade7cb08febf7cfeeba4"
+        },
+        "evidenceNote": "Owner supplied successful installation and Next.js 14.2.35 production build transcript; not independently reproduced in this environment. No runtime, accessibility or deployment certification."
+      }
+    },
+    {
+      "profile": "konnaxion",
+      "repository": "Konnaxion",
+      "snapshotDirectory": "Konnaxion",
+      "cohort": "react18-antd5-next15",
+      "appearanceScope": null,
+      "declaredDependencies": {
+        "antd": "5.26.2",
+        "next": "15.5.27",
+        "react": "18.2.0",
+        "react-dom": "18.2.0",
+        "typescript": "^5.9.3"
+      },
+      "sourceEvidence": [
+        {
+          "path": "frontend/package.json",
+          "sha256": "2fdbc1f313eb84343612373c2a19681944d54b190fbb69d19ee5e4d8dc4fa6e5"
+        },
+        {
+          "path": "frontend/app/layout.tsx",
+          "sha256": "ce398d5eae16e7692b12d47ebd2fe80c8a50a0a1b65ec453d3b7cfe3f6193f46"
+        }
+      ],
+      "runtimeStatus": "not-qualified",
+      "pagesPolicy": "verify-owner-and-visibility-before-enabling",
+      "workspaceAdoption": {
+        "version": "0.9.4",
+        "status": "source-integration-build-pending",
+        "deployment": "not-performed"
+      }
+    },
+    {
+      "profile": "orgo",
+      "repository": "Orgo",
+      "snapshotDirectory": "Orgo",
+      "cohort": "react19-next16",
+      "appearanceScope": "orgo",
+      "declaredDependencies": {
+        "next": "16.3.4",
+        "react": "19.1.0",
+        "react-dom": "19.1.0",
+        "typescript": "5.8.3"
+      },
+      "sourceEvidence": [
+        {
+          "path": "apps/web/package.json",
+          "sha256": "6373c1a109cdbb7b88cb9153bf7efed8f11f149c7ebcd32f1b8ddc5fdcd4dba1"
+        },
+        {
+          "path": "apps/web/src/styles.css",
+          "sha256": "1d6b9ff2b69ee532d1a7d81fb50a36d5d7ccdf34ffab7fb4657477107c726c0e"
+        }
+      ],
+      "runtimeStatus": "not-qualified",
+      "pagesPolicy": "verify-owner-and-visibility-before-enabling"
+    },
+    {
+      "profile": "koali-spaces",
+      "repository": "Koali-Spaces",
+      "snapshotDirectory": "koali-spaces",
+      "cohort": "react18-antd5-next15",
+      "appearanceScope": null,
+      "declaredDependencies": {
+        "antd": "5.26.2",
+        "next": "15.5.24",
+        "react": "18.2.0",
+        "react-dom": "18.2.0",
+        "typescript": "5.9.3"
+      },
+      "sourceEvidence": [
+        {
+          "path": "package.json",
+          "sha256": "61ea66f68072f45a7a3bb259ca3f9b0bea23925b8c1f4e0ab3f6ade64728924e"
+        },
+        {
+          "path": "src/app/layout.tsx",
+          "sha256": "b1afa989ea1359eb3612bc43cdb66d205cc0b7c55ca15cc9a561277e6067a5ed"
+        }
+      ],
+      "runtimeStatus": "not-qualified",
+      "pagesPolicy": "verify-owner-and-visibility-before-enabling",
+      "workspaceAdoption": {
+        "version": "0.9.4",
+        "status": "source-integration-build-pending",
+        "deployment": "not-performed"
+      }
+    },
+    {
+      "profile": "konstellation",
+      "repository": "Konstellation",
+      "snapshotDirectory": "Konstellation",
+      "cohort": "svelte5-astro7",
+      "appearanceScope": "konstellation",
+      "declaredDependencies": {
+        "@astrojs/svelte": "9.0.1",
+        "astro": "7.3.5",
+        "svelte": "5.57.1"
+      },
+      "sourceEvidence": [
+        {
+          "path": "package.json",
+          "sha256": "f37bd436796b74af7759be4c15c059ab5979a56aa70a77fbf4b0c5910ad5c6b5"
+        },
+        {
+          "path": "src/styles/global.css",
+          "sha256": "4a14139fe67a375347b737828e36278f650c974e1c16799fc38b37d72ff538f5"
+        }
+      ],
+      "runtimeStatus": "not-qualified",
+      "pagesPolicy": "verify-owner-and-visibility-before-enabling"
+    },
+    {
+      "profile": "konstellation-light",
+      "repository": "Konstellation-Light",
+      "snapshotDirectory": "Konstellation-Light",
+      "cohort": "semantic-dom",
+      "appearanceScope": "konstellation-light",
+      "declaredDependencies": {},
+      "sourceEvidence": [
+        {
+          "path": "light/src/index.html",
+          "sha256": "0bd7ef1582fa936b85b9c53f1315ae5225468dc2b7c08b7c9f2cc689636d720d"
+        }
+      ],
+      "runtimeStatus": "not-qualified",
+      "pagesPolicy": "existing-app-publication-preserve"
+    }
+  ],
+  "status": "source-reviewed; runtime qualification pending"
+}

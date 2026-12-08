@@ -1,0 +1,6 @@
+{
+  "version": "0.6.2",
+  "checks": 273,
+  "errors": [],
+  "method": "HTML/CSS/JS injection in Chromium; desktop and mobile layouts, semantic edges, selection/search/export and tour start. No production deployment."
+}

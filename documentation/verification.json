@@ -1,0 +1,37 @@
+{
+  "browser": "system Chromium",
+  "checks": [
+    "heading 1440",
+    "no horizontal overflow 1440",
+    "light 1440",
+    "dark 1440",
+    "dark token 1440",
+    "search 1440",
+    "search target exists 1440",
+    "no JS errors 1440",
+    "heading 768",
+    "no horizontal overflow 768",
+    "light 768",
+    "dark 768",
+    "dark token 768",
+    "search 768",
+    "search target exists 768",
+    "no JS errors 768",
+    "heading 390",
+    "no horizontal overflow 390",
+    "light 390",
+    "dark 390",
+    "dark token 390",
+    "search 390",
+    "search target exists 390",
+    "no JS errors 390"
+  ],
+  "passed": 24,
+  "scope": "local sample with HTML/CSS/JS injection, CSP removed for harness, 3 viewports, light/dark, search; actual navigation blocked by browser policy; HTTP independently checked via curl; no remote deployment",
+  "documentaryWikiTrial": {
+    "source": "repositories/Akor-bb929253/docs/wiki/",
+    "pages": 25,
+    "unresolvedOrBlockedReferences": 0,
+    "mode": "local parser trial only; no Akor profile or public site generated in deliverable"
+  }
+}

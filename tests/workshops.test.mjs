@@ -1,0 +1,12 @@
+import {test} from 'node:test';
+import assert from 'node:assert/strict';
+import {readFileSync,existsSync} from 'node:fs';
+import {runInNewContext} from 'node:vm';
+const read=p=>readFileSync(new URL('../'+p,import.meta.url),'utf8');
+const context={};runInNewContext(read('labs/workshops/study-data.js'),context);const {studies,nodes,relations,project,validRelations,typeProfiles,materialProfiles}=context.koaStudies;
+const plain=x=>JSON.parse(JSON.stringify(x));
+test('six independent workshop entry points share one runtime',()=>{assert.deepEqual(plain(studies.map(s=>s.id)),['materials','lighting','typography','geometry','graphs','interaction']);for(const s of studies){const h=read(`labs/workshops/${s.id}/index.html`);assert.ok(h.includes(`data-start="${s.id}"`));assert.match(h,/\.\.\/workshops\.js/);assert.ok(existsSync(new URL(`../labs/workshops/${s.id}/README.md`,import.meta.url)));}});
+test('graph projections preserve two declared triples and one isolated object',()=>{const m=project();assert.equal(m.nodes.length,4);assert.deepEqual(plain(m.edges),plain(relations));assert.ok(!m.edges.some(e=>e.source==='note'||e.target==='note'));const c=project(nodes,relations,'connected');assert.equal(c.nodes.length,3);assert.deepEqual(plain(c.edges),plain(relations));});
+test('unresolved and empty-predicate edges never render in projection model',()=>{const bad=[...relations,{source:'question',target:'unknown',predicate:'test'},{source:'claim',target:'evidence',predicate:''}];assert.deepEqual(plain(validRelations(nodes,bad)),plain(relations));});
+test('measured type scales and four material candidates',()=>{assert.equal(materialProfiles.length,4);assert.ok(typeProfiles.every(p=>p.title<=40&&p.meta>=12));});
+test('workshops import canonical brand and honor reduced motion',()=>{const css=read('labs/workshops/workshops.css');assert.match(css,/var\(--koa-brand-primary\)/);assert.match(css,/prefers-reduced-motion:reduce/);assert.doesNotMatch(css,/radial-gradient|conic-gradient|drop-shadow/);assert.match(read('labs/workshops/index.html'),/\.\.\/archive\/tokens-v0\.7\.css/);});

@@ -1,19 +1,22 @@
 {
   "name": "koa-ambient-ui",
-  "version": "0.4.0",
+  "version": "0.9.4",
   "private": true,
   "type": "module",
-  "description": "Framework-independent kOA Ambient Futurism UI specification and tokens",
+  "description": "kOA Facet — selected Ambient Futurism design, tokens and research archive",
   "engines": {
     "node": ">=20"
   },
   "scripts": {
-    "build": "node scripts/build.mjs && node scripts/technology.mjs",
-    "validate": "node scripts/build.mjs --validate && node scripts/technology.mjs --validate",
-    "validate:release": "node scripts/build.mjs --validate --release && node scripts/technology.mjs --validate",
-    "check": "node scripts/build.mjs --check && node scripts/technology.mjs --check",
+    "build": "node scripts/build.mjs && node scripts/technology.mjs && node scripts/style-profiles.mjs && node scripts/workspace-compat.mjs",
+    "validate": "node scripts/build.mjs --validate && node scripts/technology.mjs --validate && node scripts/style-profiles.mjs --validate && node scripts/workspace-compat.mjs --check",
+    "validate:release": "node scripts/build.mjs --validate --release && node scripts/technology.mjs --validate && node scripts/style-profiles.mjs --validate",
+    "check": "node scripts/build.mjs --check && node scripts/technology.mjs --check && node scripts/style-profiles.mjs --check && node scripts/workspace-compat.mjs --check",
     "test": "node --test tests/*.test.mjs",
-    "preview": "python3 -m http.server 8080"
+    "preview": "python3 -m http.server 8080",
+    "lab": "node scripts/lab-server.mjs",
+    "docs:preview": "python documentation/engine/build.py --source documentation/example-wiki --profile design-definition --output documentation/preview --draft-colors",
+    "docs:test": "python -m unittest discover -s documentation/tests -v"
   },
   "exports": {
     ".": "./dist/appearance.mjs",
@@ -22,6 +25,10 @@
     "./antd": "./adapters/antd.mjs",
     "./tokens.json": "./dist/tokens.json",
     "./tokens.scss": "./dist/tokens.scss",
-    "./technologies.json": "./dist/technologies.json"
+    "./technologies.json": "./dist/technologies.json",
+    "./components.css": "./components/reference.css",
+    "./facet.css": "./components/facet.css",
+    "./facet-shared.css": "./components/facet-shared.css",
+    "./style-profiles.json": "./dist/style-profiles.json"
   }
 }

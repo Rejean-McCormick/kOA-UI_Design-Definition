@@ -1,0 +1,6 @@
+import test from 'node:test';import assert from 'node:assert/strict';import {readFileSync} from 'node:fs';import {profiles,validateProfiles} from '../scripts/style-profiles.mjs';import {registry} from '../scripts/build.mjs';
+test('style family inheritance and registered scopes are valid',()=>assert.deepEqual(validateProfiles(profiles(),registry()),[]));
+test('unknown scope and duplicated palette fail',()=>{const p=profiles();p.applications.orgo.appearanceScope='bogus';p.applications.orgo.palette={};assert.ok(validateProfiles(p,registry()).length>=2);});
+test('inheritance cycles rejected',()=>{const p=profiles();p.families['facet-web'].parent='next-web';assert.ok(validateProfiles(p,registry()).some(x=>x.includes('inheritance')));});
+test('shared style and docs CSS only consume central color variables',()=>{for(const f of ['components/facet-shared.css','documentation/theme/facet-docs.css']){const s=readFileSync(new URL('../'+f,import.meta.url),'utf8');assert.doesNotMatch(s,/#(?:[\da-f]{3}|[\da-f]{6}|[\da-f]{8})\b|rgba?\(|hsla?\(/i);for(const [,v] of s.matchAll(/var\((--koa-[\w-]+)\)/g))assert.ok(readFileSync(new URL('../dist/tokens.css',import.meta.url),'utf8').includes(v+':'),v);}});
+test('style profile output is deterministic',()=>assert.deepEqual(JSON.parse(readFileSync(new URL('../dist/style-profiles.json',import.meta.url),'utf8')),profiles()));

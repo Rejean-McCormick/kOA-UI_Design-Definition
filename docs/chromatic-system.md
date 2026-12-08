@@ -1,6 +1,6 @@
 # Chromatic System
 
-Status: proposed UI palette, pending verification and approval against Kin City. `registry/appearance.json` is the sole editable color authority. This document describes its current values; do not edit colors here independently.
+Status: selected Facet 0.8.0 brand and shared appearance roles; companion palette assignments remain proposed pending verification and approval against Kin City. `registry/appearance.json` is the sole editable color authority. This document describes its current values; do not edit colors here independently.
 
 ## Identity
 
@@ -20,16 +20,23 @@ Konstellation Light shares the cognitive identity; its rendering budget and inte
 
 | Role | Light | Dark |
 |---|---|---|
-| Canvas | #F1F5F3 | #0D1C1B |
-| Surface | #FFFFFF | #142927 |
-| Raised | #E6EFEC | #1C3835 |
-| Text | #142B29 | #E8F3EF |
-| Muted | #465E5B | #B0C8C3 |
-| Decorative line | #BCCEC9 | #34514D |
-| Control line | #637D78 | #779891 |
+| Canvas | #ECECEA | #181C1E |
+| Surface | #FAFAF8 | #23282A |
+| Raised | #E5E7E4 | #303638 |
+| Text | #212728 | #EFF2F1 |
+| Muted | #555F61 | #B5BEBE |
+| Decorative line | #D2D5D3 | #41494B |
+| Control line | #7B8584 | #879292 |
 | Focus | #1E6864 | #87D8CF |
-| Selection | #D9EAE5 | #244743 |
-| Crystal tint | #E9F3F0 | #203D39 |
+| Selection | #E1ECE8 | #29433F |
+| Crystal tint | #FFFFFF | #2E3436 |
+| Material top | #FFFFFF | #2E3436 |
+| Material rim | #FFFFFF | #434A4D |
+| Specimen background | #242B2E | #121719 |
+| Specimen text | #F8FAF9 | #F8FAF9 |
+| Specimen muted | #C2CBCC | #C2CBCC |
+| Specimen control | #899797 | #899797 |
+| Specimen action text | #FFFFFF | #FFFFFF |
 
 ## Semantic roles
 
@@ -44,6 +51,10 @@ Use semantic colors only for actual states, with text or an accessible equivalen
 
 ## Composition
 
-Use the common neutral surfaces for reading and working; maintain a recognizable teal shell or identity element and teal primary actions in every workspace. Use the companion for a secondary filled action, contextual marker, system identifier or decorative material highlight. Use sparse illumination only where it explains state or focus. The exact balance follows the screen's function, not a rigid percentage.
+Use the common neutral surfaces for reading and working; maintain a recognizable teal identity element within the neutral shell and teal primary actions in every workspace. Use the companion for a secondary filled action, contextual marker, system identifier or decorative material highlight. Use sparse illumination only where it explains state or focus. The exact balance follows the screen's function, not a rigid percentage.
 
 Generated outputs include CSS, SCSS, JSON and JavaScript. Do not hand-edit generated files. Run `npm run build`, `npm run validate`, `npm run check` and `npm test` after changes. `npm run validate:release` rejects proposed and pending assignments.
+
+## Documentation and family inheritance
+
+`registry/style-profiles.json` references existing `systems` keys only. Ékole content packs inherit `ekole`; documentation reuses the same lookup. HomePage, Konnaxion and Kor stay on the common brand. In public documentation builds, proposed companions use the common brand fallback until approved; draft local preview can expose the existing proposed colors with explicit status. No additional color registry or consumer overrides.

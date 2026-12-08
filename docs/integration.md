@@ -90,3 +90,7 @@ Use native toolkits' styles or existing HTML templates. No migration to Qt, QML 
 Feature-detect optional APIs, keep no-effect alternatives, and test the actual browser and device targets. Avoid applying `will-change` or expensive blur globally.
 
 See [Rendering architecture](rendering-architecture.md), [Motion architecture](motion-architecture.md), [Spatial UI architecture](spatial-ui-architecture.md), [Digital materials](digital-materials.md) and [Progressive enhancement](progressive-enhancement.md) for detailed integration gates.
+
+## Reference component CSS
+
+Load `components/reference.css` after tokens and primitives. The source examples in `adapters/react`, `adapters/svelte` and `adapters/moodle` are not packaged runtime libraries. The showcase is a historical compatibility reference. The selected runnable visual reference is `reference/facet/index.html`; port the styling and interaction contracts from [Facet](facet-design.md), using the canonical tokens. The standalone `components/facet.css` includes document-level selectors and must be scoped or adapted for existing apps. Consumer tests are still required.

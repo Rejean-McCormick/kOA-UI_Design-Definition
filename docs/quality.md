@@ -11,6 +11,8 @@
 
 ## Consumer acceptance checklist
 
+Compare against the selected Facet reference, not the earlier experimental variants. Check the exact relationship model as well as graph appearance; decorative graph edges, axes or orbits fail acceptance.
+
 - [ ] Brand is visibly present in shell and primary actions in both modes.
 - [ ] System companion is derived exclusively from the approved registry release.
 - [ ] Text, controls and focus remain legible in actual composited/translucent surfaces.

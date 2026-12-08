@@ -1,0 +1,84 @@
+name: Facet documentation reusable publisher
+on:
+  workflow_call:
+    inputs:
+      profile:
+        required: true
+        type: string
+      design_ref:
+        required: true
+        type: string
+      language:
+        required: false
+        type: string
+        default: en
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+jobs:
+  build:
+    if: ${{ vars.KOA_FACET_DOCS_ENABLED == 'true' && github.event.repository.private == false }}
+    runs-on: ubuntu-latest
+    steps:
+      - name: Require explicit public repository and immutable design revision
+        env:
+          GH_TOKEN: ${{ github.token }}
+          DESIGN_REF: ${{ inputs.design_ref }}
+        run: |
+          set -euo pipefail
+          [[ "$DESIGN_REF" =~ ^[0-9a-f]{40}$ ]]
+          [[ "$(gh api "repos/$GITHUB_REPOSITORY" --jq .visibility)" == public ]]
+      - uses: actions/checkout@v4
+        with:
+          repository: Rejean-McCormick/kOA-UI_Design-Definition
+          ref: ${{ inputs.design_ref }}
+          path: design
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Validate identity and build engine
+        working-directory: design
+        env:
+          PROFILE: ${{ inputs.profile }}
+        run: |
+          set -euo pipefail
+          python - <<'PY'
+          import json, os
+          profiles=json.load(open('registry/style-profiles.json'))['applications']
+          expected=profiles[os.environ['PROFILE']]['repository']
+          actual=os.environ['GITHUB_REPOSITORY'].split('/',1)[1]
+          if expected.casefold()!=actual.casefold(): raise SystemExit('Profile does not match caller repository')
+          PY
+          npm run build
+          npm run validate
+          npm test
+          python -m pip install -r documentation/requirements.txt
+          npm run docs:test
+      - name: Clone the public Wiki
+        run: git clone --depth 1 "https://github.com/${GITHUB_REPOSITORY}.wiki.git" wiki
+      - name: Build public projection
+        env:
+          PROFILE: ${{ inputs.profile }}
+          LANGUAGE: ${{ inputs.language }}
+          DESIGN_REF: ${{ inputs.design_ref }}
+        run: |
+          set -euo pipefail
+          python design/documentation/engine/build.py --source wiki --output site --profile "$PROFILE" --strict --language "$LANGUAGE" --wiki-revision "$(git -C wiki rev-parse HEAD)" --design-revision "$DESIGN_REF" --source-url "https://github.com/$GITHUB_REPOSITORY/wiki"
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: site
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/deploy-pages@v4
+        id: deployment

@@ -1,6 +1,6 @@
 # Ambient Futurism UI — design language
 
-Status: proposed normative baseline. MUST denotes a conformance requirement; SHOULD denotes a preferred default; MAY denotes an optional enhancement.
+Status: normative principles for selected Facet 0.8.0. [Facet specification](facet-design.md) is the detailed selected visual reference and takes precedence over earlier generic visual guidance. MUST denotes a conformance requirement; SHOULD denotes a preferred default; MAY denotes an optional enhancement.
 
 ## 1. Intent
 
@@ -10,7 +10,7 @@ An interface is a calm, responsive working environment rather than a collection 
 
 - The ecosystem brand MUST be continuously recognizable, including every primary workspace, persistent shell or equivalent identity surface. Primary actions use the brand fill with its approved foreground; dark-mode links and focus can use the centrally defined lighter brand-related tone. Never substitute the companion for the brand.
 - A system with a companion MUST obtain it from the central registry. A companion identifies a system or meaningful context, not a success/error/permission/epistemic status. Use companion as a restrained structural or filled accent with the generated on-companion foreground. Arbitrary companion-colored small text and fine lines require explicit contrast review.
-- All colors, including neutral surfaces, status colors and foregrounds, originate from the registry. Local component values reference semantic tokens; derived effects may mix those tokens but must not introduce a new palette authority. Never copy hex literals into consuming application styles.
+- All standard UI colors, including neutral surfaces, status colors and foregrounds, originate from the registry. Bounded illustrative artwork may use its own fixed pigments; they are not UI roles. Local component values reference semantic tokens; derived effects may mix those tokens but must not introduce a new palette authority. Never copy hex literals into consuming application styles.
 - Kin City alignment is an approved mapping, not an automatic inference. Its visual vocabulary can inform the interfaces without importing city scenery or ornamental motifs.
 - Light and dark modes preserve the same identity, hierarchy and information structure. Color cannot be the only indicator of selection, priority, provenance or status.
 
@@ -73,3 +73,7 @@ Use movement to explain relationships, not to demand attention. Preserve object 
 **L2 — Spatial:** shared transitions, semantic zoom, SVG/Canvas visualization, physically plausible motion. Apply where the domain benefits.
 
 **L3 — Experimental:** WebGL/WebGPU, shader-based refraction, 3D/immersive spatial exploration, procedural light. Feature-detect, budget, offer L0/L1 fallbacks, and keep out of essential flows. Not required across all products.
+
+## Universal interface grammar
+
+The selected [Facet specification](facet-design.md) defines the visual language across all contexts. The earlier [component contracts](component-contracts.md) are retained for compatibility, not as an alternative visual standard. There is no special Atelier or editorial-only identity for HomePage.

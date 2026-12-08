@@ -1,0 +1,23 @@
+name: Publish Facet documentation
+on:
+  gollum:
+  push:
+    branches: [main, master]
+  workflow_dispatch:
+  schedule:
+    - cron: '23 * * * *'
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+concurrency:
+  group: facet-pages-${{ github.repository }}
+  cancel-in-progress: false
+jobs:
+  publish:
+    if: ${{ vars.KOA_FACET_DOCS_ENABLED == 'true' && github.ref_name == github.event.repository.default_branch }}
+    uses: ./.github/workflows/facet-docs-reusable.yml
+    with:
+      profile: design-definition
+      design_ref: ${{ github.sha }}
+      language: en
