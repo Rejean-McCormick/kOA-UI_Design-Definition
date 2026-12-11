@@ -511,6 +511,52 @@
       "evidenceStatus": "local-source",
       "evidence": [],
       "note": "C0 governance and documentation only; not a product UI or a palette."
+    },
+    "katalyse": {
+      "repository": "Katalyse",
+      "family": "facet-web",
+      "additionalFamilies": [],
+      "appearanceScope": null,
+      "evidenceStatus": "documented",
+      "evidence": [
+        {
+          "archivePath": "znapshot_Katalyse_12101727.zip/frontend/index.html",
+          "lines": "1–6",
+          "sha256": "cf6bacd1c92729b9a47ff777f79d405eaaa54388f431ac37c1ebd9b481b31c05"
+        }
+      ],
+      "note": "Default no-build web workbench candidate. Shared neutral Facet tokens, no companion scope. Optional React client remains separate and unqualified.",
+      "sourceQualification": {
+        "snapshot": "znapshot_Katalyse_12101727.zip",
+        "files": [
+          {
+            "path": "pyproject.toml",
+            "sha256": "fd89afe57b69dc7184584e5e65dc2ff1b4751ca6f8bb64b2c730140a92a1d133"
+          },
+          {
+            "path": "frontend/index.html",
+            "sha256": "cf6bacd1c92729b9a47ff777f79d405eaaa54388f431ac37c1ebd9b481b31c05"
+          },
+          {
+            "path": "frontend/style.css",
+            "sha256": "97b4653cafc6c0d66844e369f133a64f5db3bcea974e5127ed2937c14e8f741f"
+          },
+          {
+            "path": "frontend/app.js",
+            "sha256": "4afd8267de590bc2ee0dfa5393a0a73a9018341412379e5c23acd77e57932c21"
+          },
+          {
+            "path": "frontend/react/package.json",
+            "sha256": "5ffc86a9055e1caebff80ec6f1908be98af749fdd4b3923384f85dfe9eed46a8"
+          }
+        ],
+        "declaredDependencies": {
+          "default": "HTML/CSS/native JavaScript (no build)",
+          "optionalReact": "React ^18.3.1 / Vite ^6.0.0 / TypeScript ^5.6.3"
+        },
+        "cohort": "facet-dom",
+        "status": "manifest-reviewed-runtime-not-qualified"
+      }
     }
   },
   "inventory": [

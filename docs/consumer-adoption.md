@@ -36,3 +36,15 @@ HomePage Gateway 0.9.3.1 is installed locally and its owner-reported production 
 ## 0.9.4 — shared workspace integration
 
 Konnaxion and Koali Spaces now have source integration candidates using one typed Ant Design adapter. See [Facet Ant Design workspace adoption](antd-workspace-adoption.md). HomePage is closed by owner decision; no consumer runtime certification or Pages deployment is implied.
+
+
+## Katalyse — source integration candidate (2026-12-11)
+
+The December 10 Katalyse snapshot documents its default HTML/CSS/native
+JavaScript client, and an optional, uncompiled React/Vite client. The default
+client adopts the existing facet-web family, generated 0.9.4 tokens and shared
+Facet 0.8.0 primitives. No companion mapping or extra palette is introduced.
+The candidate retains its local demo identity boundary, native records, all
+eight Studios and workbench loop. No backend integration or deployed
+conformance follows from this source change; browser qualification and an
+actual immutable design revision remain independent gates.

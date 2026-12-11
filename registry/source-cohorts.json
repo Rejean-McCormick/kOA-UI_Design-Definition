@@ -176,6 +176,42 @@
       ],
       "runtimeStatus": "not-qualified",
       "pagesPolicy": "existing-app-publication-preserve"
+    },
+    {
+      "profile": "katalyse",
+      "repository": "Katalyse",
+      "snapshotDirectory": "Katalyse",
+      "snapshot": "znapshot_Katalyse_12101727.zip",
+      "cohort": "facet-dom",
+      "appearanceScope": null,
+      "declaredDependencies": {
+        "default": "HTML/CSS/native JavaScript (no build)",
+        "optionalReact": "React ^18.3.1 / Vite ^6.0.0 / TypeScript ^5.6.3"
+      },
+      "sourceEvidence": [
+        {
+          "path": "pyproject.toml",
+          "sha256": "fd89afe57b69dc7184584e5e65dc2ff1b4751ca6f8bb64b2c730140a92a1d133"
+        },
+        {
+          "path": "frontend/index.html",
+          "sha256": "cf6bacd1c92729b9a47ff777f79d405eaaa54388f431ac37c1ebd9b481b31c05"
+        },
+        {
+          "path": "frontend/style.css",
+          "sha256": "97b4653cafc6c0d66844e369f133a64f5db3bcea974e5127ed2937c14e8f741f"
+        },
+        {
+          "path": "frontend/app.js",
+          "sha256": "4afd8267de590bc2ee0dfa5393a0a73a9018341412379e5c23acd77e57932c21"
+        },
+        {
+          "path": "frontend/react/package.json",
+          "sha256": "5ffc86a9055e1caebff80ec6f1908be98af749fdd4b3923384f85dfe9eed46a8"
+        }
+      ],
+      "runtimeStatus": "not-qualified",
+      "pagesPolicy": "verify-owner-and-visibility-before-enabling"
     }
   ],
   "status": "source-reviewed; runtime qualification pending"

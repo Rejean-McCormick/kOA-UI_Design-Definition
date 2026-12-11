@@ -41,3 +41,11 @@ See [Facet Documentation](facet-documentation.md), [technology registry](technol
 ## Source snapshot follow-up — 0.9.1
 
 The SmartDump source review supersedes the earlier conditional Orgo stack statement. See [Consumer adoption](consumer-adoption.md) for exact manifests, cohort boundaries and pending runtime checks. Konnaxion uses the Ant Design family, shared with Koali Spaces. The original documentary assessment is retained as dated evidence.
+
+
+## Katalyse adoption candidate — 2026-12-11
+
+The Katalyse 0.3.0 default no-build workbench belongs to facet-web. Its source
+cohort is identified in the registry. Scoped host layout uses generated
+neutral theme tokens; no system appearance scope or new companion mapping.
+Optional React/Vite code is outside this adoption and not runtime qualified.
